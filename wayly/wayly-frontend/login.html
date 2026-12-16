@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng nhập · Wayly</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/src/style.css"><link rel="stylesheet" href="/src/auth.css"></head><body class="au"><aside class="au-side"><a class="au-logo" href="/"><i>W</i>Wayly</a><div><h2>Lập lịch trình du lịch thông minh</h2><p>Tạo lịch trình theo ngày, ước tính chi phí và chỉnh sửa bằng một câu lệnh.</p><ul><li>Lưu và xem lại mọi lịch trình của bạn</li><li>Không bắt buộc đăng nhập để tạo lịch trình</li><li>Mật khẩu được mã hoá, không chia sẻ cho bên thứ ba</li></ul></div><div class="au-foot">© 2026 Wayly · <a href="/legal.html" style="color:#cfe6ea">Điều khoản và quyền riêng tư</a></div></aside>
+<main class="au-main"><div class="au-card"><nav class="au-tabs" aria-label="Chọn"><a href="/login.html" aria-current="page">Đăng nhập</a><a href="/register.html">Đăng ký</a></nav>
+<h1>Chào mừng quay lại</h1><p class="au-sub">Đăng nhập để lưu và xem lại lịch trình của bạn.</p>
+<div id="alert" class="au-alert" role="alert" aria-live="polite"></div>
+<form id="form" data-mode="login" novalidate>
+<div class="au-f"><label for="email">Email</label><div class="au-in"><input id="email" type="email" autocomplete="email" placeholder="ban@example.com" required></div><p class="au-err" id="err-email"></p></div>
+<div class="au-f"><label for="password">Mật khẩu</label><div class="au-in"><input id="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" data-toggle="password">Hiện</button></div><p class="au-err" id="err-password"></p></div>
+<button class="au-btn" id="submit" type="submit">Đăng nhập</button></form>
+<p class="au-alt">Chưa có tài khoản? <a href="/register.html">Đăng ký miễn phí</a><br><a href="/">Tiếp tục không cần đăng nhập</a></p></div></main>
+<script type="module" src="/src/auth.js"></script></body></html>

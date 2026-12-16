@@ -1,0 +1,113 @@
+{
+  "destination": "Đà Nẵng và Hội An",
+  "summary": "Lịch trình mẫu 3 ngày kết hợp biển Đà Nẵng, Bà Nà và phố cổ Hội An, cân bằng giữa tham quan, ăn uống và thời gian nghỉ.",
+  "days": [
+    {
+      "day": 1,
+      "title": "Biển Mỹ Khê và trung tâm Đà Nẵng",
+      "items": [
+        {
+          "time": "08:00",
+          "place": "Quán mì Quảng gần trung tâm",
+          "activity": "Ăn sáng mì Quảng",
+          "estimatedCostVnd": 100000
+        },
+        {
+          "time": "09:30",
+          "place": "Biển Mỹ Khê",
+          "activity": "Tắm biển, đi dạo bờ cát",
+          "estimatedCostVnd": 100000
+        },
+        {
+          "time": "12:00",
+          "place": "Quán hải sản ven biển",
+          "activity": "Ăn trưa hải sản",
+          "estimatedCostVnd": 500000
+        },
+        {
+          "time": "16:00",
+          "place": "Cầu Rồng",
+          "activity": "Dạo bờ sông Hàn, chụp ảnh",
+          "estimatedCostVnd": 0
+        },
+        {
+          "time": "19:00",
+          "place": "Chợ đêm Sơn Trà",
+          "activity": "Ăn vặt và mua quà",
+          "estimatedCostVnd": 300000
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Bà Nà Hills",
+      "items": [
+        {
+          "time": "07:30",
+          "place": "Khách sạn",
+          "activity": "Ăn sáng và di chuyển tới Bà Nà",
+          "estimatedCostVnd": 150000
+        },
+        {
+          "time": "09:00",
+          "place": "Bà Nà Hills",
+          "activity": "Đi cáp treo, tham quan Cầu Vàng",
+          "estimatedCostVnd": 1800000
+        },
+        {
+          "time": "12:30",
+          "place": "Nhà hàng trong khu Bà Nà",
+          "activity": "Ăn trưa",
+          "estimatedCostVnd": 400000
+        },
+        {
+          "time": "18:30",
+          "place": "Quán ăn gần cầu sông Hàn",
+          "activity": "Ăn tối bún chả cá hoặc bánh xèo",
+          "estimatedCostVnd": 250000
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Phố cổ Hội An",
+      "items": [
+        {
+          "time": "08:00",
+          "place": "Quán cơm gà Hội An",
+          "activity": "Ăn sáng và cơm gà",
+          "estimatedCostVnd": 120000
+        },
+        {
+          "time": "09:30",
+          "place": "Phố cổ Hội An",
+          "activity": "Tham quan chùa Cầu, nhà cổ (vé tham quan phố cổ)",
+          "estimatedCostVnd": 240000
+        },
+        {
+          "time": "12:30",
+          "place": "Quán cao lầu",
+          "activity": "Ăn trưa cao lầu",
+          "estimatedCostVnd": 150000
+        },
+        {
+          "time": "15:30",
+          "place": "Làng gốm hoặc làng rau Trà Quế",
+          "activity": "Trải nghiệm làng nghề",
+          "estimatedCostVnd": 200000
+        },
+        {
+          "time": "18:30",
+          "place": "Sông Hoài",
+          "activity": "Ăn tối và thả hoa đăng",
+          "estimatedCostVnd": 350000
+        }
+      ]
+    }
+  ],
+  "tips": [
+    "Mùa mưa bão ở miền Trung thường từ tháng 9 đến tháng 12, hãy xem dự báo thời tiết trước khi đi.",
+    "Vé Bà Nà và vé phố cổ Hội An có thể thay đổi, nên kiểm tra giá trước khi đi.",
+    "Đây là dữ liệu mẫu để thử giao diện, giá và địa điểm chỉ mang tính tham khảo."
+  ]
+}

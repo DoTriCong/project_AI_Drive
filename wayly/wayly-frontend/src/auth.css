@@ -1,0 +1,40 @@
+/* Giao diện đăng nhập / đăng ký. Dùng biến màu và phông từ style.css */
+.au{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--bg);font-family:var(--font);color:var(--ink)}
+.au-side{position:relative;padding:48px 56px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(900px 500px at 0% 0%,#0e6f7e 0%,transparent 60%),linear-gradient(160deg,#0b3a4a,#082a36)}
+.au-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:#fff;text-decoration:none}
+.au-logo i{width:36px;height:36px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-weight:800}
+.au-side h2{margin:0 0 12px;font-size:34px;line-height:1.2;letter-spacing:-.01em}
+.au-side p{margin:0 0 28px;color:#cfe6ea;font-size:16px;line-height:1.6;max-width:420px}
+.au-side ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.au-side li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#e6f3f5}
+.au-side li:before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(245,184,46,.18);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:700}
+.au-foot{font-size:13px;color:#9fc3cb}
+.au-main{display:grid;place-items:center;padding:32px 20px}
+.au-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:var(--shadow-lg)}
+.au-card h1{margin:0 0 6px;font-size:26px;color:var(--brand);letter-spacing:-.01em}
+.au-sub{margin:0 0 24px;color:var(--muted);font-size:15px}
+.au-tabs{display:flex;background:var(--brand-soft);border-radius:12px;padding:4px;margin-bottom:24px}
+.au-tabs a{flex:1;min-height:44px;display:grid;place-items:center;border-radius:9px;font-weight:600;font-size:15px;color:var(--ink-2);text-decoration:none}
+.au-tabs a[aria-current=page]{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(15,42,55,.12)}
+.au-f{margin-bottom:16px}
+.au-f label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.au-in{position:relative}
+.au-in input{width:100%;box-sizing:border-box;height:48px;border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:0 14px;font:400 15px var(--font);color:var(--ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+.au-in input:focus{outline:0;border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(14,111,126,.15)}
+.au-in input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 4px rgba(180,35,24,.1)}
+.au-in button{position:absolute;right:6px;top:6px;height:36px;padding:0 10px;border:0;background:transparent;color:var(--brand-2);font:600 13px var(--font);border-radius:8px;cursor:pointer}
+.au-in button:hover{background:var(--brand-soft)}
+.au-err{min-height:18px;margin:6px 0 0;font-size:13px;color:var(--bad)}
+.au-meter{display:flex;gap:4px;margin-top:8px}.au-meter span{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.au-meter[data-s="1"] span:nth-child(-n+1){background:var(--bad)}.au-meter[data-s="2"] span:nth-child(-n+2){background:var(--warn)}
+.au-meter[data-s="3"] span:nth-child(-n+3){background:#6aa84f}.au-meter[data-s="4"] span{background:var(--ok)}
+.au-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.au-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink-2);margin:4px 0 20px}
+.au-chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--brand)}
+.au-btn{width:100%;height:50px;border:0;border-radius:var(--radius-sm);background:var(--brand);color:#fff;font:600 16px var(--font);cursor:pointer;transition:background .15s,transform .05s}
+.au-btn:hover{background:#0a3040}.au-btn:active{transform:translateY(1px)}.au-btn[disabled]{opacity:.65;cursor:progress}
+.au-alert{display:none;margin-bottom:16px;padding:12px 14px;border-radius:var(--radius-sm);font-size:14px;line-height:1.5}
+.au-alert.show{display:block}.au-alert.bad{background:var(--bad-soft);color:var(--bad)}.au-alert.ok{background:var(--ok-soft);color:var(--ok)}
+.au-alt{margin:20px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.au a:not(.au-logo):not([aria-current]){color:var(--brand-2)}
+@media(max-width:860px){.au{grid-template-columns:1fr}.au-side{display:none}.au-card{padding:28px 22px;box-shadow:var(--shadow)}}

@@ -1,0 +1,31 @@
+{
+  "destination": "Đà Lạt",
+  "summary": "Lịch trình mẫu 2 ngày nhẹ nhàng ở Đà Lạt: săn mây buổi sáng, cà phê, chợ đêm và vài điểm tham quan gần trung tâm.",
+  "days": [
+    {
+      "day": 1,
+      "title": "Trung tâm và hồ Xuân Hương",
+      "items": [
+        { "time": "08:00", "place": "Quán ăn sáng gần chợ Đà Lạt", "activity": "Ăn sáng bánh căn hoặc bánh mì xíu mại", "estimatedCostVnd": 120000 },
+        { "time": "09:30", "place": "Hồ Xuân Hương", "activity": "Đi dạo quanh hồ, chụp ảnh", "estimatedCostVnd": 0 },
+        { "time": "12:00", "place": "Nhà hàng gần trung tâm", "activity": "Ăn trưa món địa phương", "estimatedCostVnd": 300000 },
+        { "time": "15:00", "place": "Quán cà phê view đồi thông", "activity": "Nghỉ chân uống cà phê", "estimatedCostVnd": 150000 },
+        { "time": "19:00", "place": "Chợ đêm Đà Lạt", "activity": "Ăn tối và mua quà", "estimatedCostVnd": 350000 }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Ngoại ô và điểm tham quan",
+      "items": [
+        { "time": "07:00", "place": "Đồi chè hoặc điểm săn mây", "activity": "Ngắm bình minh, chụp ảnh", "estimatedCostVnd": 100000 },
+        { "time": "10:00", "place": "Thung lũng Tình Yêu", "activity": "Tham quan, chụp ảnh", "estimatedCostVnd": 250000 },
+        { "time": "12:30", "place": "Nhà hàng gần điểm tham quan", "activity": "Ăn trưa lẩu gà lá é", "estimatedCostVnd": 400000 },
+        { "time": "15:30", "place": "Ga Đà Lạt", "activity": "Tham quan nhà ga cổ", "estimatedCostVnd": 80000 }
+      ]
+    }
+  ],
+  "tips": [
+    "Buổi sáng sớm và tối ở Đà Lạt khá lạnh, nên mang áo khoác.",
+    "Đây là dữ liệu mẫu để thử giao diện, giá và địa điểm chỉ mang tính tham khảo."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "destination": "Hà Nội",
+  "summary": "Lịch trình mẫu 2 ngày khám phá khu phố cổ, văn hóa và ẩm thực Hà Nội với chi phí vừa phải.",
+  "days": [
+    {
+      "day": 1,
+      "title": "Phố cổ và Hồ Gươm",
+      "items": [
+        {
+          "time": "07:30",
+          "place": "Quán phở Hà Nội",
+          "activity": "Ăn sáng phở bò",
+          "estimatedCostVnd": 100000
+        },
+        {
+          "time": "09:00",
+          "place": "Hồ Hoàn Kiếm và đền Ngọc Sơn",
+          "activity": "Đi dạo, tham quan đền",
+          "estimatedCostVnd": 60000
+        },
+        {
+          "time": "12:00",
+          "place": "Quán bún chả",
+          "activity": "Ăn trưa bún chả, nem rán",
+          "estimatedCostVnd": 200000
+        },
+        {
+          "time": "14:30",
+          "place": "Nhà tù Hỏa Lò",
+          "activity": "Tham quan di tích lịch sử",
+          "estimatedCostVnd": 60000
+        },
+        {
+          "time": "16:30",
+          "place": "Quán cà phê trứng",
+          "activity": "Thử cà phê trứng",
+          "estimatedCostVnd": 100000
+        },
+        {
+          "time": "19:00",
+          "place": "Phố cổ Hà Nội",
+          "activity": "Dạo phố, ăn vặt cuối tuần",
+          "estimatedCostVnd": 300000
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "Văn hóa và Hồ Tây",
+      "items": [
+        {
+          "time": "08:00",
+          "place": "Quán bún riêu hoặc xôi",
+          "activity": "Ăn sáng",
+          "estimatedCostVnd": 80000
+        },
+        {
+          "time": "09:00",
+          "place": "Văn Miếu - Quốc Tử Giám",
+          "activity": "Tham quan trường đại học đầu tiên của Việt Nam",
+          "estimatedCostVnd": 140000
+        },
+        {
+          "time": "12:00",
+          "place": "Quán nem cua bể hoặc cơm văn phòng",
+          "activity": "Ăn trưa",
+          "estimatedCostVnd": 250000
+        },
+        {
+          "time": "15:00",
+          "place": "Hồ Tây",
+          "activity": "Đi dạo, uống trà chanh bên hồ",
+          "estimatedCostVnd": 100000
+        },
+        {
+          "time": "18:30",
+          "place": "Phố Tạ Hiện hoặc quán bia hơi",
+          "activity": "Ăn tối",
+          "estimatedCostVnd": 350000
+        }
+      ]
+    }
+  ],
+  "tips": [
+    "Phố cổ rất đông vào cuối tuần, nên đi bộ hoặc dùng xe công nghệ.",
+    "Đây là dữ liệu mẫu để thử giao diện, giá và địa điểm chỉ mang tính tham khảo."
+  ]
+}

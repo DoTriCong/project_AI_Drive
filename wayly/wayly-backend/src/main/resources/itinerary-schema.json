@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["destination", "summary", "days", "tips"],
+  "properties": {
+    "destination": { "type": "string" },
+    "summary": { "type": "string" },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["day", "title", "items"],
+        "properties": {
+          "day": { "type": "integer" },
+          "title": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["time", "place", "activity", "estimatedCostVnd"],
+              "properties": {
+                "time": { "type": "string" },
+                "place": { "type": "string" },
+                "activity": { "type": "string" },
+                "estimatedCostVnd": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tips": { "type": "array", "items": { "type": "string" } }
+  }
+}

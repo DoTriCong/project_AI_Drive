@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    // Có thể nâng lên bản ổn định mới hơn (xem start.spring.io). Cần Spring Boot 3.2 trở lên vì dùng RestClient.
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.wayly.backend'
+version = '0.1.0'
+description = 'Wayly - Hệ thống lịch trình du lịch thông minh'
+
+java {
+    // Cần JDK 17 trở lên (JDK 21 vẫn dùng được)
+    sourceCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // Chỉ dùng BCrypt, không kéo cả Spring Security (không khoá các API khác)
+    implementation 'org.springframework.security:spring-security-crypto'
+    // H2 khi chạy ở máy bạn, PostgreSQL khi deploy (đặt DB_URL, DB_USER, DB_PASSWORD)
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
