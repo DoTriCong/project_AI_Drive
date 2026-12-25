@@ -70,6 +70,8 @@ form.addEventListener('submit', async (e) => {
     });
     if (res.status === 404) throw new Error('nobackend');
     const data = await res.json().catch(() => ({}));
+    // Backend chưa chạy: proxy của Vite trả 500/502 không kèm JSON
+    if (res.status >= 500 && !data.error) throw new Error('offline');
     if (!res.ok) {
       const detail = Array.isArray(data.details) && data.details.length ? ' ' + data.details.join(' ') : '';
       show('bad', (data.error || 'Không thực hiện được. Vui lòng thử lại.') + detail);
