@@ -34,7 +34,7 @@ public class UsageService {
             repo.save(new UsageEvent(kind, clock.instant()));
         } catch (RuntimeException e) {
             // Thống kê hỏng không được làm hỏng việc tạo lịch trình của người dùng.
-            log.warn("Không ghi được thống kê sử dụng", e);
+            log.warn("Không ghi được thống kê sử dụng: {}", e.getClass().getName());   // thông điệp lỗi CSDL có thể chứa dữ liệu
         }
     }
 
