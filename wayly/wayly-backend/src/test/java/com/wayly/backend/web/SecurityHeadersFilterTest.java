@@ -23,8 +23,11 @@ class SecurityHeadersFilterTest {
     void luonGanCspVaCacHeaderCoBan() throws Exception {
         MockHttpServletResponse res = run(new MockHttpServletRequest("GET", "/"));
 
-        assertTrue(res.getHeader("Content-Security-Policy").contains("default-src 'none'"));
-        assertTrue(res.getHeader("Content-Security-Policy").contains("frame-ancestors 'none'"));
+        String csp = res.getHeader("Content-Security-Policy");
+        assertTrue(csp.contains("default-src 'self'"));
+        assertTrue(csp.contains("script-src 'self'"));
+        assertTrue(csp.contains("frame-ancestors 'none'"));
+        assertTrue(!csp.contains("unsafe-inline"), "không cho phép script/style inline");
         assertEquals("nosniff", res.getHeader("X-Content-Type-Options"));
         assertEquals("no-referrer", res.getHeader("Referrer-Policy"));
         assertNull(res.getHeader("Strict-Transport-Security"), "HTTP thường không gửi HSTS");
@@ -39,6 +42,7 @@ class SecurityHeadersFilterTest {
         MockHttpServletResponse res = run(req);
 
         assertEquals("no-store", res.getHeader("Cache-Control"));
+        assertTrue(res.getHeader("Content-Security-Policy").contains("default-src 'none'"), "API chặn mọi tài nguyên");
         assertTrue(res.getHeader("Strict-Transport-Security").startsWith("max-age="));
     }
 }

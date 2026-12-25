@@ -15,14 +15,29 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class SecurityHeadersFilter extends OncePerRequestFilter {
 
-    static final String CSP = String.join("; ",
+    /** API chỉ trả JSON nên chặn mọi thứ. */
+    static final String API_CSP = String.join("; ",
             "default-src 'none'",
+            "frame-ancestors 'none'");
+
+    /** Trang giao diện (frontend được build vào static): chỉ cho phép tài nguyên cùng nguồn, không script/style inline. */
+    static final String PAGE_CSP = String.join("; ",
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self'",
+            "img-src 'self' data:",
+            "font-src 'self'",
+            "connect-src 'self'",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
             "frame-ancestors 'none'");
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        response.setHeader("Content-Security-Policy", CSP);
+        boolean api = request.getRequestURI().startsWith("/api/");
+        response.setHeader("Content-Security-Policy", api ? API_CSP : PAGE_CSP);
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("X-Frame-Options", "DENY");
         response.setHeader("Referrer-Policy", "no-referrer");
@@ -30,7 +45,7 @@ public class SecurityHeadersFilter extends OncePerRequestFilter {
         if (request.isSecure()) {
             response.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
         }
-        if (request.getRequestURI().startsWith("/api/")) {
+        if (api) {
             response.setHeader("Cache-Control", "no-store");
         }
         chain.doFilter(request, response);
