@@ -23,6 +23,11 @@ class PromptFactoryTest {
     }
 
     @Test
+    void promptHeThongYeuCauLuuYGiaChiDeThamKhao() {
+        assertTrue(PromptFactory.SYSTEM.contains("chỉ để tham khảo"));
+    }
+
+    @Test
     void xuLyGiaTriNull() {
         assertEquals("", PromptFactory.clean(null));
     }
