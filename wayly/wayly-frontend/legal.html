@@ -9,17 +9,14 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/polish.css">
 </head>
 <body>
   <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="./" aria-label="Wayly – trang chủ">
-        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#0b3a4a"/>
-          <path d="M7 21c3.6 0 3.6-9.5 9-9.5s5.4 9.5 9 9.5" fill="none" stroke="#f5b82e" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="7" cy="21" r="2.3" fill="#f5b82e"/><circle cx="25" cy="21" r="2.3" fill="#fff"/>
-        </svg>
+        <img class="logo" src="/logo.svg" width="36" height="36" alt="">
         <span>Wayly</span>
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
@@ -44,7 +41,7 @@
       <a class="btn secondary sm" href="#lien-he">Liên hệ</a>
     </nav>
 
-    <section id="tom-tat">
+    <section data-reveal id="tom-tat">
       <h2>Tóm tắt nhanh</h2>
       <ul>
         <li>Bạn <strong>không cần đăng ký</strong> để tạo lịch trình, và nội dung bạn nhập khi tạo <strong>không được lưu</strong> trên máy chủ. Chỉ khi bạn tạo tài khoản và bấm “Lưu vào tài khoản”, lịch trình đó mới được lưu.</li>
@@ -54,7 +51,7 @@
       </ul>
     </section>
 
-    <section id="quyen-rieng-tu">
+    <section data-reveal id="quyen-rieng-tu">
       <h2>Chính sách quyền riêng tư</h2>
 
       <h3>Dữ liệu chúng tôi xử lý</h3>
@@ -98,7 +95,7 @@
       <p>Bạn xoá được từng lịch trình đã lưu tại trang “Lịch trình của tôi”. Nếu muốn xoá tài khoản, xoá góp ý đã gửi hoặc có câu hỏi về dữ liệu của mình, hãy liên hệ theo mục Liên hệ bên dưới.</p>
     </section>
 
-    <section id="dieu-khoan">
+    <section data-reveal id="dieu-khoan">
       <h2>Điều khoản sử dụng</h2>
       <ul>
         <li><strong>Mục đích:</strong> Wayly là công cụ gợi ý lịch trình du lịch, dùng miễn phí cho mục đích cá nhân.</li>
@@ -111,7 +108,7 @@
       </ul>
     </section>
 
-    <section id="noi-dung-ai">
+    <section data-reveal id="noi-dung-ai">
       <h2>Về nội dung do AI tạo</h2>
       <p>Lịch trình được tạo bởi mô hình ngôn ngữ lớn. Mô hình có thể nhầm tên địa điểm, ước tính sai giá, ghi sai giờ mở cửa hoặc đề xuất
         hoạt động không phù hợp mùa hay thời tiết. Chi phí hiển thị là <strong>ước tính cho cả nhóm</strong>; tổng tiền được hệ thống tính lại từ các mục,
@@ -119,7 +116,7 @@
       <p>Hãy luôn xác minh trước khi đặt vé, đặt phòng hoặc di chuyển.</p>
     </section>
 
-    <section id="lien-he">
+    <section data-reveal id="lien-he">
       <h2>Liên hệ</h2>
       <p>Người vận hành: Đỗ Trí Công. Email: <span class="todo">[điền email liên hệ trước khi công khai]</span></p>
       <p>Nếu bạn phát hiện lỗi bảo mật, hãy báo riêng qua email trên thay vì đăng công khai.</p>
@@ -129,7 +126,7 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <div>
-        <p class="foot-brand">Wayly</p>
+        <p class="foot-brand"><img class="logo" src="/logo.svg" width="28" height="28" alt="">Wayly</p>
         <p>Nội dung do AI tạo. Hãy kiểm tra lại giá, giờ mở cửa và địa điểm trước khi đi.</p>
       </div>
       <nav aria-label="Liên kết chân trang">
@@ -138,5 +135,6 @@
       </nav>
     </div>
   </footer>
+<script type="module" src="/src/ui.js"></script>
 </body>
 </html>

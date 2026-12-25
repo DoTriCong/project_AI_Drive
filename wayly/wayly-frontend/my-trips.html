@@ -1,10 +1,11 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lịch trình của tôi · Wayly</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><link rel="stylesheet" href="/src/trips.css"></head>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lịch trình của tôi · Wayly</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><link rel="stylesheet" href="/src/trips.css"><link rel="stylesheet" href="/src/polish.css"></head>
 <body class="tr">
-<header class="tr-head"><div class="tr-bar"><a class="tr-logo" href="/"><i>W</i>Wayly</a><nav class="nav" aria-label="Điều hướng"><a href="/">Tạo lịch trình</a><span class="auth-nav" id="auth-nav"></span></nav></div></header>
+<header class="tr-head"><div class="tr-bar"><a class="tr-logo" href="/"><img class="logo" src="/logo.svg" width="36" height="36" alt=""><span>Wayly</span></a><nav class="nav" aria-label="Điều hướng"><a href="/">Tạo lịch trình</a><span class="auth-nav" id="auth-nav"></span></nav></div></header>
 <main class="tr-main">
-  <div class="tr-top"><div><h1>Lịch trình của tôi</h1><p id="count" class="tr-sub">Đang tải…</p></div><a class="btn primary" href="/">+ Lịch trình mới</a></div>
+  <div class="tr-top"><div><h1>Lịch trình của tôi</h1><p id="count" class="tr-sub">Đang tải…</p></div><a class="btn primary" href="/"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-spark"/></svg> Lịch trình mới</a></div>
   <p id="msg" class="tr-msg" role="alert" hidden></p>
   <ul id="list" class="tr-grid"></ul>
-  <div id="empty" class="tr-empty" hidden><h2>Bạn chưa lưu lịch trình nào</h2><p>Tạo một lịch trình rồi bấm "Lưu vào tài khoản" để xem lại ở đây.</p><a class="btn primary" href="/">Tạo lịch trình đầu tiên</a></div>
+  <div id="empty" class="tr-empty" hidden><svg class="empty-art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#e6f3f5"/><path d="M26 82c14 0 10-26 24-26s10 20 20 20 9-24 16-32" fill="none" stroke="#f5b82e" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="82" r="5" fill="#0b3a4a"/><circle cx="86" cy="44" r="8" fill="#0b3a4a"/><circle cx="86" cy="44" r="3" fill="#f5b82e"/></svg><h2>Bạn chưa lưu lịch trình nào</h2><p>Tạo một lịch trình rồi bấm "Lưu vào tài khoản" để xem lại ở đây.</p><a class="btn primary" href="/">Tạo lịch trình đầu tiên</a></div>
 </main>
-<script type="module" src="/src/trips.js"></script></body></html>
+<script type="module" src="/src/trips.js"></script><script type="module" src="/src/ui.js"></script>
+</body></html>

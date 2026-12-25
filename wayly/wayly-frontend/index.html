@@ -10,6 +10,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/polish.css">
 </head>
 <body>
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -37,11 +38,7 @@
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="./" aria-label="Wayly – trang chủ">
-        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#0b3a4a"/>
-          <path d="M7 21c3.6 0 3.6-9.5 9-9.5s5.4 9.5 9 9.5" fill="none" stroke="#f5b82e" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="7" cy="21" r="2.3" fill="#f5b82e"/><circle cx="25" cy="21" r="2.3" fill="#fff"/>
-        </svg>
+        <img class="logo" src="/logo.svg" width="36" height="36" alt="">
         <span>Wayly</span>
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
@@ -54,7 +51,13 @@
   </header>
 
   <section class="hero">
-    <div class="wrap hero-grid">
+  <div class="hero-deco" aria-hidden="true">
+    <svg class="route" viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 110C150 20 300 160 450 80S750 20 900 90s200 50 300-50"/></svg>
+    <span class="fl f1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+    <span class="fl f2"><svg viewBox="0 0 24 24"><path d="M2 13.5 21 4l-4 16-5-5-4 3v-5l-6-3.5zM12 15l9-11"/></svg></span>
+    <span class="fl f3"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg></span>
+  </div>
+      <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> Lập lịch trình bằng AI</p>
         <h1>Chuyến đi vừa túi tiền, từng ngày rõ ràng</h1>
@@ -165,18 +168,27 @@
         <div id="how">
           <h2>Cách Wayly làm việc</h2>
           <ol class="steps">
-            <li><span class="n">1</span><div><strong>Nhập chuyến đi</strong><p>Điểm đến, số ngày, số người và ngân sách của cả nhóm.</p></div></li>
-            <li><span class="n">2</span><div><strong>Nhận lịch trình có chi phí</strong><p>Mỗi ngày chia theo giờ, tổng tiền được so với ngân sách.</p></div></li>
-            <li><span class="n">3</span><div><strong>Chỉnh bằng câu lệnh</strong><p>Ví dụ “giảm chi phí ngày 2” hoặc “thêm một quán cà phê”.</p></div></li>
+            <li data-reveal><span class="n">1</span><div><strong>Nhập chuyến đi</strong><p>Điểm đến, số ngày, số người và ngân sách của cả nhóm.</p></div></li>
+            <li data-reveal><span class="n">2</span><div><strong>Nhận lịch trình có chi phí</strong><p>Mỗi ngày chia theo giờ, tổng tiền được so với ngân sách.</p></div></li>
+            <li data-reveal><span class="n">3</span><div><strong>Chỉnh bằng câu lệnh</strong><p>Ví dụ “giảm chi phí ngày 2” hoặc “thêm một quán cà phê”.</p></div></li>
           </ol>
         </div>
         <div id="samples" class="samples">
           <h2>Xem thử lịch trình mẫu</h2>
           <p class="muted">Không cần nhập gì. Dữ liệu mẫu chỉ để thử giao diện.</p>
           <div class="sample-grid">
-            <button type="button" class="sample-card" data-sample="dalat"><strong>Đà Lạt</strong><span>2 ngày · cà phê, săn mây, chợ đêm</span></button>
-            <button type="button" class="sample-card" data-sample="danang"><strong>Đà Nẵng và Hội An</strong><span>3 ngày · biển, Bà Nà, phố cổ</span></button>
-            <button type="button" class="sample-card" data-sample="hanoi"><strong>Hà Nội</strong><span>2 ngày · phố cổ, ẩm thực, văn hóa</span></button>
+            <button type="button" class="sample-card" data-reveal data-sample="dalat"><strong>Đà Lạt</strong><span>2 ngày · cà phê, săn mây, chợ đêm</span></button>
+            <button type="button" class="sample-card" data-reveal data-sample="danang"><strong>Đà Nẵng và Hội An</strong><span>3 ngày · biển, Bà Nà, phố cổ</span></button>
+            <button type="button" class="sample-card" data-reveal data-sample="hanoi"><strong>Hà Nội</strong><span>2 ngày · phố cổ, ẩm thực, văn hóa</span></button>
+          </div>
+        </div>
+        <div class="features" data-reveal>
+          <h2>Vì sao dùng Wayly</h2>
+          <div class="feat-grid">
+            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wallet"/></svg></span><strong>Theo đúng ngân sách</strong><p>Chi phí từng mục được cộng lại và so với ngân sách cả nhóm, vượt là có cảnh báo.</p></div>
+            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-route"/></svg></span><strong>Lịch trình theo giờ</strong><p>Mỗi ngày chia thành các khung giờ rõ ràng, xem được từng ngày hoặc toàn bộ chuyến đi.</p></div>
+            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-edit"/></svg></span><strong>Chỉnh bằng một câu</strong><p>Gõ “bỏ bảo tàng ngày 2, thêm quán cà phê”, chỉ phần được yêu cầu thay đổi.</p></div>
+            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-shield"/></svg></span><strong>Riêng tư</strong><p>Dùng thử không cần đăng ký. Lịch trình chỉ được lưu khi bạn đăng nhập và chọn Lưu.</p></div>
           </div>
         </div>
       </div>
@@ -283,7 +295,7 @@
         <p class="print-only">Tạo bởi Wayly. Nội dung do AI tạo, giá và địa điểm chỉ mang tính tham khảo.</p>
       </article>
     </section>
-    <section class="wrap fb" id="feedback" aria-labelledby="fb-title">
+    <section class="wrap fb" id="feedback" data-reveal aria-labelledby="fb-title">
       <h2 id="fb-title">Góp ý cho Wayly</h2>
       <p class="hint">Giúp mình cải thiện sản phẩm. Đừng nhập thông tin cá nhân nhạy cảm.</p>
       <form id="fb-form" novalidate>
@@ -300,7 +312,7 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <div>
-        <p class="foot-brand">Wayly</p>
+        <p class="foot-brand"><img class="logo" src="/logo.svg" width="28" height="28" alt="">Wayly</p>
         <p>Nội dung do AI tạo. Hãy kiểm tra lại giá, giờ mở cửa và địa điểm trước khi đi.</p>
       </div>
       <nav aria-label="Liên kết chân trang">
@@ -313,5 +325,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/ui.js"></script>
 </body>
 </html>
