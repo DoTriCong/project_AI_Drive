@@ -1,0 +1,43 @@
+# Render Blueprint: tạo dịch vụ web Wayly từ Dockerfile ở thư mục gốc.
+# Các biến có "sync: false" sẽ được Render hỏi giá trị khi bạn bấm Apply (không lưu trong Git).
+services:
+  - type: web
+    name: wayly
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # --- Mô hình AI ---
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: google/gemini-2.5-flash
+      # --- Tài khoản ---
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # --- Cơ sở dữ liệu PostgreSQL (Neon hoặc Render Postgres) ---
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DDL_AUTO
+        value: update
+      # --- Vận hành ---
+      - key: FORWARD_HEADERS
+        value: framework

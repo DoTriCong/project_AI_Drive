@@ -11,3 +11,6 @@ wayly/
 2. Frontend: `cd wayly-frontend && npm install && npm run dev`, mở http://localhost:5173.
 
 Tài liệu task: `docs/` (T03, T05). Chi tiết xem README trong từng thư mục. Tài liệu phạm vi/bảo mật ở `wayly-backend/docs/`.
+
+## Deploy
+Xem `wayly/docs/03_huong_dan_deploy_render.md`. Tóm tắt: `Dockerfile` và `render.yaml` ở thư mục gốc, dữ liệu dùng PostgreSQL (Neon), biến môi trường mẫu ở `wayly/wayly-backend/.env.example`.

@@ -1,0 +1,19 @@
+# Bí mật và dữ liệu: KHÔNG bao giờ đưa lên Git
+.env
+*.env
+!.env.example
+data/
+*.mv.db
+*.trace.db
+application-local.properties
+
+# Build, IDE, thư viện
+node_modules/
+dist/
+build/
+out/
+.gradle/
+.idea/
+*.iml
+.vscode/
+*.log
