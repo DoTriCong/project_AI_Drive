@@ -8,6 +8,8 @@ curl -s -X POST http://localhost:8080/api/itinerary \
   -d '{"destination":"Đà Lạt","days":2,"people":2,"budgetVnd":3000000,"interests":"cà phê, săn mây"}'
 ```
 
+Chạy tự động cả 10 lượt (từ thư mục gốc repo): `python wayly/scripts/t05_chay_thu_prompt.py`, kết quả ghi vào `t05_ket_qua.md`.
+
 ## 5 ca thử
 | # | Mục đích | destination | days | people | budgetVnd | interests |
 |---|---|---|---|---|---|---|
