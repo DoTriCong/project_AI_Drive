@@ -5,6 +5,7 @@ API tạo / chỉnh lịch trình du lịch bằng LLM (Gemini hoặc OpenRouter
 ## Chạy
 1. Cần JDK 17+. Mở thư mục này bằng IntelliJ (Open as Project → `build.gradle`).
 2. Sao chép `.env.example` thành `.env`, điền `GEMINI_API_KEY` (hoặc `OPENROUTER_API_KEY`).
+   File `.env` được tìm lần lượt ở thư mục đang chạy, `wayly-backend/`, `wayly/wayly-backend/`. Nếu `DB_URL` còn chữ mẫu `HOST_CUA_NEON` thì app tự dùng H2.
 3. Chạy `WaylyBackendApplication` hoặc `./gradlew bootRun` → API ở <http://localhost:8080>.
 4. Test: `./gradlew test`.
 
