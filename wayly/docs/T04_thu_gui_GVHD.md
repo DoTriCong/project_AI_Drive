@@ -15,6 +15,8 @@ Em là Đỗ Trí Công, đang làm dự án Wayly – Smart Travel Itinerary Sy
 - 4–10/1: chỉnh bằng câu lệnh, deploy
 - 11–15/1: thử với người dùng, báo cáo, nộp
 
+**Tiến độ đến 25/12:** đã có JSON schema, wireframe và mã nguồn cho form nhập, gọi LLM, kiểm tra JSON. Em chưa chạy thử đầy đủ với API thật nên chưa nghiệm thu các phần này.
+
 Em xin thầy góp ý và xác nhận giúp em:
 1. Sản phẩm cần nộp gồm những gì (báo cáo, slide, link demo, mã nguồn)?
 2. Hạn 15/1/2027 và hình thức nộp có đúng không?
