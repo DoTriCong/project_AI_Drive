@@ -70,9 +70,24 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(e.httpStatus()).body(new ApiError(e.getMessage(), List.of()));
     }
 
+    static String stackOnly(Throwable error) {
+        StringBuilder out = new StringBuilder();
+        Throwable t = error;
+        for (int depth = 0; t != null && depth < 5; depth++, t = t.getCause()) {
+            if (depth > 0) {
+                out.append("\nCaused by: ").append(t.getClass().getName());
+            }
+            for (StackTraceElement frame : t.getStackTrace()) {
+                out.append("\n\tat ").append(frame);
+            }
+        }
+        return out.toString();
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> other(Exception e) {
-        log.error("Lỗi không mong đợi", e);
+        // Thông điệp ngoại lệ có thể chứa dữ liệu người dùng (vd: giá trị trong lỗi CSDL) nên chỉ ghi loại lỗi và vị trí.
+        log.error("Lỗi không mong đợi: {}{}", e.getClass().getName(), stackOnly(e));
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiError("Lỗi hệ thống. Hãy thử lại sau.", List.of()));
     }
