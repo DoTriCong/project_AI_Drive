@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 export default defineConfig({
   server: {
     port: 5173,
+    strictPort: true, // cổng khác sẽ bị backend chặn CORS, nên báo lỗi thay vì tự đổi cổng
     // Khi dev, gọi /api sẽ được chuyển sang backend Spring Boot
     proxy: {
       '/api': { target: 'http://localhost:8080', changeOrigin: true },
