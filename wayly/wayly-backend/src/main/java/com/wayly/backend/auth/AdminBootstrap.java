@@ -40,7 +40,7 @@ public class AdminBootstrap implements CommandLineRunner {
         }
         if (!users.existsByEmail(email)) {
             users.save(new User(email, encoder.encode(password), Role.ADMIN, clock.instant()));
-            log.info("Đã tạo tài khoản admin {}", email);
+            log.info("Đã tạo tài khoản admin");   // không ghi email vào log
         }
     }
 }
