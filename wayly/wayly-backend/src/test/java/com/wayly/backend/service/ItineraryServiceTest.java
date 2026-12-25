@@ -82,6 +82,21 @@ class ItineraryServiceTest {
     }
 
     @Test
+    void thuLaiKhiThieuTruongHoacSaiKieu() {
+        String thieuDiaDiem = VALID.replace("\"place\":\"A\",", "");
+        String chiPhiLaChuoi = VALID.replace(":100000}", ":\"100000\"}");
+        String thieuTips = VALID.replace(",\"tips\":[\"t\"]", "");
+        for (String bad : new String[] {thieuDiaDiem, chiPhiLaChuoi, thieuTips}) {
+            AtomicInteger calls = new AtomicInteger();
+            LlmClient fake = (s, u, schema) -> calls.incrementAndGet() == 1 ? bad : VALID;
+
+            new ItineraryService(fake, mapper).generate(request(2, 1_000_000));
+
+            assertEquals(2, calls.get(), bad);
+        }
+    }
+
+    @Test
     void tuChoiKhiSaiSoNgay() {
         ItineraryService service = new ItineraryService((s, u, schema) -> VALID, mapper);
 

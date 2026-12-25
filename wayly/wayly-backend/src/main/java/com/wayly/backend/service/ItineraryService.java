@@ -102,7 +102,11 @@ public class ItineraryService {
         for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
             String raw = llm.complete(PromptFactory.SYSTEM, user, schema);
             try {
-                Itinerary it = mapper.readValue(raw, Itinerary.class);
+                JsonNode json = mapper.readTree(raw);
+                SchemaValidator.firstError(json, schema).ifPresent(error -> {
+                    throw new InvalidItineraryException(error);
+                });
+                Itinerary it = mapper.treeToValue(json, Itinerary.class);
                 validate(it, expectedDays);
                 return it;
             } catch (JsonProcessingException | InvalidItineraryException e) {
