@@ -3,45 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Điều khoản sử dụng và quyền riêng tư – Wayly</title>
+  <title>Điều khoản & Phản hồi · Wayly</title>
   <meta name="description" content="Điều khoản sử dụng, chính sách quyền riêng tư và lưu ý về nội dung do AI tạo của Wayly.">
-  <meta name="theme-color" content="#0b3a4a">
+  <meta name="theme-color" content="#0A4D68">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/src/style.css">
-  <link rel="stylesheet" href="/src/polish.css">
+  <link rel="preload" href="/fonts/commissioner-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/fonts.css">
+  <link rel="stylesheet" href="/src/app.css">
+  <link rel="stylesheet" href="/src/fx.css">
 </head>
-<body>
+<body class="pg-legal" data-nav="legal">
   <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
-  <header class="site-header">
-    <div class="wrap bar">
-      <a class="brand" href="./" aria-label="Wayly – trang chủ">
-        <img class="logo" src="/logo.svg" width="36" height="36" alt="">
-        <span>Wayly</span>
-      </a>
-      <nav class="nav" aria-label="Điều hướng chính">
-        <a href="./">← Về trang tạo lịch trình</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="legal-hero">
-    <div class="wrap">
-      <h1>Điều khoản sử dụng và quyền riêng tư</h1>
-      <p>Cập nhật lần cuối: 14/12/2026 · Bản ngắn, viết để đọc được trong vài phút.</p>
-    </div>
-  </div>
-
-  <main id="main" class="legal" tabindex="-1">
-    <nav class="toc" aria-label="Mục lục">
-      <a class="btn secondary sm" href="#tom-tat">Tóm tắt</a>
-      <a class="btn secondary sm" href="#quyen-rieng-tu">Quyền riêng tư</a>
-      <a class="btn secondary sm" href="#dieu-khoan">Điều khoản sử dụng</a>
-      <a class="btn secondary sm" href="#noi-dung-ai">Nội dung do AI tạo</a>
-      <a class="btn secondary sm" href="#lien-he">Liên hệ</a>
-    </nav>
-
-    <section data-reveal id="tom-tat">
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="legal-grid">
+      <div>
+        <h1>Điều khoản &amp; Quyền riêng tư</h1>
+        <p class="lead">Cập nhật lần cuối: 28/12/2026 · Bản ngắn, viết để đọc được trong vài phút.</p>
+        <nav class="chips toc" aria-label="Mục lục"><a class="chip" href="#tom-tat">Tóm tắt</a><a class="chip" href="#quyen-rieng-tu">Quyền riêng tư</a><a class="chip" href="#dieu-khoan">Điều khoản sử dụng</a><a class="chip" href="#noi-dung-ai">Nội dung do AI tạo</a><a class="chip" href="#lien-he">Liên hệ</a></nav>
+        <div class="card legal">
+      <section id="tom-tat"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-spark"/></svg><div>
       <h2>Tóm tắt nhanh</h2>
       <ul>
         <li>Bạn <strong>không cần đăng ký</strong> để tạo lịch trình, và nội dung bạn nhập khi tạo <strong>không được lưu</strong> trên máy chủ. Chỉ khi bạn tạo tài khoản và bấm “Lưu vào tài khoản”, lịch trình đó mới được lưu.</li>
@@ -49,9 +30,8 @@
         <li>Chúng tôi không dùng cookie theo dõi, không có công cụ phân tích của bên thứ ba.</li>
         <li>Lịch trình do AI tạo chỉ để <strong>tham khảo</strong>. Hãy tự kiểm tra giá, giờ mở cửa và địa điểm trước khi đi.</li>
       </ul>
-    </section>
-
-    <section data-reveal id="quyen-rieng-tu">
+        </div></section>
+      <section id="quyen-rieng-tu"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-shield"/></svg><div>
       <h2>Chính sách quyền riêng tư</h2>
 
       <h3>Dữ liệu chúng tôi xử lý</h3>
@@ -93,9 +73,8 @@
 
       <h3>Quyền của bạn</h3>
       <p>Bạn xoá được từng lịch trình đã lưu tại trang “Lịch trình của tôi”. Nếu muốn xoá tài khoản, xoá góp ý đã gửi hoặc có câu hỏi về dữ liệu của mình, hãy liên hệ theo mục Liên hệ bên dưới.</p>
-    </section>
-
-    <section data-reveal id="dieu-khoan">
+        </div></section>
+      <section id="dieu-khoan"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-culture"/></svg><div>
       <h2>Điều khoản sử dụng</h2>
       <ul>
         <li><strong>Mục đích:</strong> Wayly là công cụ gợi ý lịch trình du lịch, dùng miễn phí cho mục đích cá nhân.</li>
@@ -106,35 +85,35 @@
         <li><strong>Miễn trừ trách nhiệm:</strong> dịch vụ được cung cấp “như hiện có”. Trong phạm vi pháp luật cho phép, người vận hành không chịu trách nhiệm về thiệt hại phát sinh do dựa vào nội dung do AI tạo.</li>
         <li><strong>Thay đổi:</strong> điều khoản có thể được cập nhật; ngày cập nhật ghi ở đầu trang.</li>
       </ul>
-    </section>
-
-    <section data-reveal id="noi-dung-ai">
+        </div></section>
+      <section id="noi-dung-ai"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg><div>
       <h2>Về nội dung do AI tạo</h2>
       <p>Lịch trình được tạo bởi mô hình ngôn ngữ lớn. Mô hình có thể nhầm tên địa điểm, ước tính sai giá, ghi sai giờ mở cửa hoặc đề xuất
         hoạt động không phù hợp mùa hay thời tiết. Chi phí hiển thị là <strong>ước tính cho cả nhóm</strong>; tổng tiền được hệ thống tính lại từ các mục,
         nhưng từng mục vẫn do AI ước tính.</p>
       <p>Hãy luôn xác minh trước khi đặt vé, đặt phòng hoặc di chuyển.</p>
-    </section>
-
-    <section data-reveal id="lien-he">
+        </div></section>
+      <section id="lien-he"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-message"/></svg><div>
       <h2>Liên hệ</h2>
       <p>Người vận hành: Đỗ Trí Công. Email: <span class="todo">[điền email liên hệ trước khi công khai]</span></p>
       <p>Nếu bạn phát hiện lỗi bảo mật, hãy báo riêng qua email trên thay vì đăng công khai.</p>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-grid">
-      <div>
-        <p class="foot-brand"><img class="logo" src="/logo.svg" width="28" height="28" alt="">Wayly</p>
-        <p>Nội dung do AI tạo. Hãy kiểm tra lại giá, giờ mở cửa và địa điểm trước khi đi.</p>
+        </div></section>
       </div>
-      <nav aria-label="Liên kết chân trang">
-        <a href="./">Trang tạo lịch trình</a>
-        <a href="#main">Lên đầu nội dung</a>
-      </nav>
+      </div>
+      <aside class="card fb" id="feedback" aria-labelledby="fb-title">
+        <h2 id="fb-title">Gửi phản hồi</h2>
+        <p class="hint">Góp ý của bạn giúp Wayly gợi ý lịch trình sát thực tế hơn. Đừng nhập thông tin cá nhân nhạy cảm.</p>
+        <form id="fb-form" novalidate>
+          <div class="field"><label for="fb-msg">Nội dung góp ý <span class="req">*</span></label><textarea id="fb-msg" maxlength="1000" rows="5" required placeholder="Ví dụ: Lịch trình Đà Nẵng hợp lý, giá vé Bà Nà nên cập nhật thêm…"></textarea><p class="counter"><span></span><span data-count="fb-msg">0/1000</span></p></div>
+          <div class="field" id="fb-email-wrap"><label for="fb-email">Email liên hệ (không bắt buộc)</label><input id="fb-email" type="email" maxlength="254" autocomplete="email"></div>
+          <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn accent block-btn"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-send"/></svg> Gửi phản hồi</button>
+        </form>
+      </aside>
     </div>
-  </footer>
-<script type="module" src="/src/ui.js"></script>
+  </main>
+  <footer class="foot" id="site-footer"></footer>
+  <script type="module" src="/src/shell.js"></script>
+  <script type="module" src="/src/feedback.js"></script>
 </body>
 </html>

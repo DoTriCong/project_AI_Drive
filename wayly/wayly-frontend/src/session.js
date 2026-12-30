@@ -46,34 +46,3 @@ export async function api(path, { method = 'GET', body } = {}) {
   }
   return data;
 }
-
-/** Vẽ khu vực đăng nhập trên thanh điều hướng (chỉ dùng textContent). */
-export function renderAuthNav(host) {
-  if (!host) return;
-  const u = getUser();
-  const ico = (name) => {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'ic sm');
-    svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '/icons.svg#i-' + name);
-    svg.append(use);
-    return svg;
-  };
-  const link = (href, text, cls, icon) => {
-    const a = document.createElement('a');
-    a.href = href;
-    if (icon) a.append(ico(icon));
-    a.append(document.createTextNode(text));
-    if (cls) a.className = cls;
-    return a;
-  };
-  host.replaceChildren();
-  if (!u) { host.append(link('/login.html', 'Đăng nhập', 'nav-cta', 'login')); return; }
-  host.append(link('/my-trips.html', 'Lịch trình của tôi', '', 'folder'));
-  if (u.role === 'ADMIN') host.append(link('/admin.html', 'Quản trị', '', 'chart'));
-  const out = document.createElement('button');
-  out.type = 'button'; out.className = 'nav-out'; out.append(ico('logout'), document.createTextNode('Đăng xuất')); out.title = u.email;
-  out.addEventListener('click', () => logout('/'));
-  host.append(out);
-}

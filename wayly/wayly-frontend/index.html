@@ -5,326 +5,200 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wayly – Lập lịch trình du lịch theo ngân sách</title>
   <meta name="description" content="Nhập điểm đến và ngân sách, Wayly lập lịch trình theo ngày kèm chi phí ước tính. Chỉnh lịch trình bằng một câu lệnh, không cần đăng ký để dùng thử.">
-  <meta name="theme-color" content="#0b3a4a">
+  <meta name="theme-color" content="#0A4D68">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="preload" href="/fonts/be-vietnam-pro-vietnamese-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/src/style.css">
-  <link rel="stylesheet" href="/src/polish.css">
+  <link rel="preload" href="/fonts/commissioner-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/fonts.css">
+  <link rel="stylesheet" href="/src/app.css">
+  <link rel="stylesheet" href="/src/fx.css">
 </head>
-<body>
-  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
-      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3zM12 10v4M12 17h.01"/></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M20 19v-1a3 3 0 0 0-2-2.8M16 4.2a3 3 0 0 1 0 5.6"/></symbol>
-      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 0V6a2 2 0 0 1 2-2h11M16 14h2"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
-    </defs>
-  </svg>
-
+<body class="pg-home" data-nav="create">
   <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="view-create">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="slides" aria-hidden="true"><img src="/img/sunset.webp" alt="" class="on" data-cap="Hoàng hôn trên biển"><img src="/img/oldtown.webp" alt="" loading="lazy" data-cap="Phố đèn lồng"><img src="/img/beach.webp" alt="" loading="lazy" data-cap="Bãi biển xanh"><img src="/img/nature.webp" alt="" loading="lazy" data-cap="Cung đường ven biển"><img src="/img/culture.webp" alt="" loading="lazy" data-cap="Đền tháp cổ"></div>
+        <div class="slide-ui"><span class="slide-cap"></span><span class="slide-dots"></span></div>
+        <div class="hero-main">
+          <p class="pill pill-sun"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-spark"/></svg> Trợ lý du lịch AI tiếng Việt</p>
+          <h1 id="hero-title">Lên lịch trình <span class="grad">trong vài phút</span></h1>
+          <p class="hero-lead">Nhập điểm đến, ngân sách cả nhóm và sở thích để AI chia lịch trình theo ngày kèm chi phí rõ ràng.</p>
+          <form id="trip-form" class="panel planner" novalidate>
+            <div class="field">
+              <label for="destination">Điểm đến <span class="req">*</span></label>
+              <div class="with-icon"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-pin"/></svg><input id="destination" name="destination" type="text" maxlength="100" placeholder="Ví dụ: Đà Nẵng" autocomplete="off" required aria-describedby="err-destination"></div>
+              <p class="field-error" id="err-destination" hidden></p>
+              <div class="chips scroll" id="dest-chips" aria-label="Gợi ý điểm đến"><button type="button" class="chip">Đà Nẵng</button><button type="button" class="chip">Đà Lạt</button><button type="button" class="chip">Hội An</button><button type="button" class="chip">Phú Quốc</button><button type="button" class="chip">Hà Giang</button><button type="button" class="chip">Sa Pa</button><button type="button" class="chip">Nha Trang</button></div>
+            </div>
+            <div class="row3">
+              <div class="field">
+                <label for="days">Số ngày</label>
+                <div class="stepper" data-for="days">
+                  <button type="button" class="step" data-dir="-1" aria-label="Giảm số ngày"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-minus"/></svg></button>
+                  <input id="days" name="days" type="number" inputmode="numeric" min="1" max="10" value="3" required aria-describedby="err-days">
+                  <button type="button" class="step" data-dir="1" aria-label="Tăng số ngày"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg></button>
+                </div>
+                <p class="field-error" id="err-days" hidden></p>
+              </div>
+              <div class="field">
+                <label for="people">Số người</label>
+                <div class="stepper" data-for="people">
+                  <button type="button" class="step" data-dir="-1" aria-label="Giảm số người"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-minus"/></svg></button>
+                  <input id="people" name="people" type="number" inputmode="numeric" min="1" max="20" value="2" required aria-describedby="err-people">
+                  <button type="button" class="step" data-dir="1" aria-label="Tăng số người"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg></button>
+                </div>
+                <p class="field-error" id="err-people" hidden></p>
+              </div>
+              <div class="field">
+                <label for="budget">Ngân sách cả nhóm (₫)</label>
+                <input id="budget" name="budget" type="text" inputmode="numeric" maxlength="13" value="6.000.000" required aria-describedby="budget-hint err-budget">
+                <p class="field-error" id="err-budget" hidden></p>
+              </div>
+            </div>
+            <div class="budget-extra">
+              <div class="chips" id="budget-presets" aria-label="Chọn nhanh ngân sách"><button type="button" class="chip" data-v="2000000">2 triệu</button><button type="button" class="chip" data-v="5000000">5 triệu</button><button type="button" class="chip" data-v="10000000">10 triệu</button><button type="button" class="chip" data-v="20000000">20 triệu</button></div>
+              <p class="hint" id="budget-hint"></p>
+            </div>
+            <fieldset class="field">
+              <legend>Sở thích <span class="optional">(không bắt buộc)</span></legend>
+              <div class="chips toggles" id="interest-chips"><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Biển</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Ẩm thực địa phương</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Văn hóa, lịch sử</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Nghỉ dưỡng</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Cà phê</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Thiên nhiên</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Chụp ảnh</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Mua sắm</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Phiêu lưu</button><button type="button" class="chip" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>Đi cùng trẻ nhỏ</button></div>
+              <label for="interests" class="sr-only">Sở thích khác</label>
+              <textarea id="interests" name="interests" maxlength="300" rows="2" placeholder="Hoặc tự mô tả: không muốn đi bộ nhiều, thích đồ chay…"></textarea>
+              <p class="counter"><span>Tối đa 300 ký tự</span><span data-count="interests">0/300</span></p>
+              <p class="note"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-shield"/></svg><span>Đừng nhập thông tin cá nhân. Nội dung form được gửi tới nhà cung cấp AI để tạo lịch trình. <a href="/legal.html#quyen-rieng-tu">Xem chi tiết</a></span></p>
+            </fieldset>
+            <div class="submit-row">
+              <span class="hint">Không cần đăng nhập để tạo và chỉnh sửa.</span>
+              <button type="submit" id="submit-btn" class="btn accent lg"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-spark"/></svg> Tạo lịch trình</button>
+            </div>
+          </form>
+        </div>
+        <aside class="hero-side">
+          <div class="panel">
+            <div class="panel-head"><h2>Tóm tắt chuyến đi</h2><span class="pill pill-sun">Dự kiến</span></div>
+            <dl class="summary-grid">
+              <div><dt>Điểm đến</dt><dd id="sum-dest">Chưa chọn</dd></div>
+              <div><dt>Thời gian &amp; nhóm</dt><dd id="sum-time"></dd></div>
+              <div><dt>Ngân sách cả nhóm</dt><dd id="sum-budget" class="money"></dd></div>
+              <div><dt>Sở thích</dt><dd id="sum-interests" class="light">Chưa chọn</dd></div>
+            </dl>
+            <ul class="icon-list">
+              <li><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-clock"/></svg> Hoạt động chia theo khung giờ rõ ràng.</li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-edit"/></svg> Chỉnh sửa lịch trình bằng câu lệnh tiếng Việt tự nhiên.</li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-braces"/></svg> Tải dữ liệu lịch trình dạng JSON bất cứ lúc nào.</li>
+            </ul>
+          </div>
+          <p class="panel disclaimer"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-info"/></svg><span>Nội dung do AI tạo, chi phí là ước tính cho cả nhóm. Vui lòng kiểm tra lại giá thực tế trước khi đi.</span></p>
+        </aside>
+      </section>
 
-  <header class="site-header">
-    <div class="wrap bar">
-      <a class="brand" href="./" aria-label="Wayly – trang chủ">
-        <img class="logo" src="/logo.svg" width="36" height="36" alt="">
-        <span>Wayly</span>
-      </a>
-      <nav class="nav" aria-label="Điều hướng chính">
-        <a href="#how">Cách hoạt động</a>
-        <a href="#samples">Lịch trình mẫu</a>
-        <a href="legal.html">Điều khoản &amp; quyền riêng tư</a>
-        <span class="auth-nav" id="auth-nav"></span>
-      </nav>
+      <div class="marquee" aria-hidden="true"><div class="track"><figure><img src="/img/sunset.webp" alt="" loading="lazy"><figcaption>Hoàng hôn trên biển</figcaption></figure><figure><img src="/img/oldtown.webp" alt="" loading="lazy"><figcaption>Phố đèn lồng</figcaption></figure><figure><img src="/img/beach.webp" alt="" loading="lazy"><figcaption>Bãi biển xanh</figcaption></figure><figure><img src="/img/nature.webp" alt="" loading="lazy"><figcaption>Cung đường ven biển</figcaption></figure><figure><img src="/img/culture.webp" alt="" loading="lazy"><figcaption>Đền tháp cổ</figcaption></figure><figure><img src="/img/food.webp" alt="" loading="lazy"><figcaption>Ẩm thực đường phố</figcaption></figure><figure><img src="/img/sunset.webp" alt="" loading="lazy"><figcaption>Hoàng hôn trên biển</figcaption></figure><figure><img src="/img/oldtown.webp" alt="" loading="lazy"><figcaption>Phố đèn lồng</figcaption></figure><figure><img src="/img/beach.webp" alt="" loading="lazy"><figcaption>Bãi biển xanh</figcaption></figure><figure><img src="/img/nature.webp" alt="" loading="lazy"><figcaption>Cung đường ven biển</figcaption></figure><figure><img src="/img/culture.webp" alt="" loading="lazy"><figcaption>Đền tháp cổ</figcaption></figure><figure><img src="/img/food.webp" alt="" loading="lazy"><figcaption>Ẩm thực đường phố</figcaption></figure></div></div>
+
+      <section class="block" id="how">
+        <div class="block-head"><h2>3 bước lên lịch trình cùng Wayly</h2><span class="pill pill-sky">Nhanh &amp; rõ chi phí</span></div>
+        <ol class="grid3"><li class="card"><div class="step-top"><span class="step-n n1">1</span><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-pin"/></svg></div><h3>Nhập chuyến đi &amp; ngân sách</h3><p>Chọn điểm đến, số ngày, số người và ngân sách dự kiến cho cả nhóm.</p></li><li class="card"><div class="step-top"><span class="step-n n2">2</span><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-spark"/></svg></div><h3>AI chia lịch trình theo ngày</h3><p>Gợi ý hoạt động theo giờ, địa điểm và chi phí ước tính từng khoản.</p></li><li class="card"><div class="step-top"><span class="step-n n3">3</span><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-sliders"/></svg></div><h3>Chỉnh bằng câu lệnh &amp; lưu lại</h3><p>Ra lệnh đổi hoạt động, sửa giá trực tiếp, lưu lại hoặc tải file JSON.</p></li></ol>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><div><h2>Gợi ý sở thích nổi bật</h2><p>Bấm vào thẻ để thêm nhanh vào sở thích chuyến đi của bạn.</p></div></div>
+        <div class="grid4"><button type="button" class="photo-card" data-add="Biển" aria-pressed="false"><img src="/img/beach.webp" alt="" width="900" height="672" loading="lazy"><span class="tag t-beach">Biển</span><strong>Biển &amp; nghỉ dưỡng</strong><small>Tắm biển, ngắm bình minh</small></button><button type="button" class="photo-card" data-add="Ẩm thực địa phương" aria-pressed="false"><img src="/img/food.webp" alt="" width="900" height="672" loading="lazy"><span class="tag t-food">Ẩm thực</span><strong>Ẩm thực địa phương</strong><small>Đặc sản, chợ đêm, quán quen</small></button><button type="button" class="photo-card" data-add="Văn hóa, lịch sử" aria-pressed="false"><img src="/img/culture.webp" alt="" width="900" height="672" loading="lazy"><span class="tag t-culture">Văn hóa</span><strong>Văn hóa &amp; di tích</strong><small>Đền tháp, bảo tàng, phố cổ</small></button><button type="button" class="photo-card" data-add="Thiên nhiên" aria-pressed="false"><img src="/img/nature.webp" alt="" width="900" height="672" loading="lazy"><span class="tag t-nature">Thiên nhiên</span><strong>Khám phá thiên nhiên</strong><small>Núi, rừng, cung đường ven biển</small></button></div>
+      </section>
+
+      <section class="block" id="samples">
+        <div class="block-head"><div><h2>Xem thử lịch trình mẫu</h2><p>Không cần nhập gì. Dữ liệu mẫu chỉ để thử giao diện.</p></div></div>
+        <div class="grid3"><button type="button" class="sample-card card" data-sample="dalat"><img src="/img/nature-sm.webp" alt="" width="64" height="64" loading="lazy"><span><strong>Đà Lạt</strong><small>2 ngày · cà phê, săn mây, chợ đêm</small></span></button><button type="button" class="sample-card card" data-sample="danang"><img src="/img/oldtown-sm.webp" alt="" width="64" height="64" loading="lazy"><span><strong>Đà Nẵng và Hội An</strong><small>3 ngày · biển, Bà Nà, phố cổ</small></span></button><button type="button" class="sample-card card" data-sample="hanoi"><img src="/img/food-sm.webp" alt="" width="64" height="64" loading="lazy"><span><strong>Hà Nội</strong><small>2 ngày · phố cổ, ẩm thực, văn hóa</small></span></button></div>
+      </section>
     </div>
-  </header>
 
-  <section class="hero">
-  <div class="hero-deco" aria-hidden="true">
-    <svg class="route" viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 110C150 20 300 160 450 80S750 20 900 90s200 50 300-50"/></svg>
-    <span class="fl f1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
-    <span class="fl f2"><svg viewBox="0 0 24 24"><path d="M2 13.5 21 4l-4 16-5-5-4 3v-5l-6-3.5zM12 15l9-11"/></svg></span>
-    <span class="fl f3"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg></span>
-  </div>
-      <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> Lập lịch trình bằng AI</p>
-        <h1>Chuyến đi vừa túi tiền, từng ngày rõ ràng</h1>
-        <p class="lead">Nhập điểm đến và ngân sách. Wayly lập lịch trình theo ngày kèm chi phí ước tính, rồi bạn chỉnh lại chỉ bằng một câu lệnh.</p>
-        <ul class="trust">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Không cần đăng ký để tạo lịch trình</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Chỉ lưu khi bạn đăng nhập và chọn Lưu</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Dùng tốt trên điện thoại</li>
-        </ul>
+    <div id="view-plan" hidden aria-live="polite">
+      <div id="empty" class="empty card">
+        <svg class="ic xl" aria-hidden="true"><use href="/icons.svg#i-pin"/></svg>
+        <h2>Chưa có lịch trình nào đang mở</h2>
+        <p>Tạo một lịch trình mới hoặc xem thử dữ liệu mẫu.</p>
+        <div class="btn-row"><a class="btn accent" href="#tao"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-spark"/></svg> Tạo lịch trình</a><button type="button" class="btn ghost" data-sample="danang">Xem lịch trình mẫu</button></div>
       </div>
 
-      <aside class="demo" aria-hidden="true">
-        <p class="demo-title">Ví dụ một ngày ở Đà Lạt</p>
-        <ol>
-          <li><span class="d-time">08:00</span><span class="d-name">Bánh căn ăn sáng</span><span class="d-cost">120.000 đ</span></li>
-          <li><span class="d-time">09:30</span><span class="d-name">Đi dạo hồ Xuân Hương</span><span class="d-cost free">Miễn phí</span></li>
-          <li><span class="d-time">15:00</span><span class="d-name">Cà phê view đồi thông</span><span class="d-cost">150.000 đ</span></li>
-          <li><span class="d-time">19:00</span><span class="d-name">Chợ đêm Đà Lạt</span><span class="d-cost">350.000 đ</span></li>
-        </ol>
-        <div class="demo-total"><span>Tổng ngày 1</span><strong>620.000 đ</strong></div>
-      </aside>
-    </div>
-  </section>
-
-  <main id="main" tabindex="-1">
-    <section class="wrap planner-wrap" aria-labelledby="form-title">
-      <form id="trip-form" class="planner" novalidate>
-        <h2 id="form-title">Chuyến đi của bạn</h2>
-
-        <div class="field">
-          <label for="destination">Điểm đến</label>
-          <input id="destination" name="destination" type="text" maxlength="100" placeholder="Ví dụ: Đà Lạt" autocomplete="off" required aria-describedby="err-destination">
-          <p class="field-error" id="err-destination" hidden></p>
-          <div class="chips" id="dest-chips" aria-label="Gợi ý điểm đến">
-            <button type="button" class="chip">Đà Lạt</button>
-            <button type="button" class="chip">Đà Nẵng</button>
-            <button type="button" class="chip">Hội An</button>
-            <button type="button" class="chip">Phú Quốc</button>
-            <button type="button" class="chip">Hà Giang</button>
-            <button type="button" class="chip">Sa Pa</button>
-            <button type="button" class="chip">Nha Trang</button>
-          </div>
+      <div id="loading" class="loading card" hidden>
+        <div class="flight" aria-hidden="true">
+          <svg viewBox="0 0 600 90" preserveAspectRatio="none"><path d="M10 70C130 -10 230 100 330 50S500 0 590 40"/></svg>
+          <span class="plane">✈</span>
         </div>
-
-        <div class="row3">
-          <div class="field">
-            <label for="days">Số ngày</label>
-            <div class="stepper" data-for="days">
-              <button type="button" class="step" data-dir="-1" aria-label="Giảm số ngày">−</button>
-              <input id="days" name="days" type="number" inputmode="numeric" min="1" max="10" value="3" required aria-describedby="err-days">
-              <button type="button" class="step" data-dir="1" aria-label="Tăng số ngày">+</button>
-            </div>
-            <p class="field-error" id="err-days" hidden></p>
-          </div>
-          <div class="field">
-            <label for="people">Số người</label>
-            <div class="stepper" data-for="people">
-              <button type="button" class="step" data-dir="-1" aria-label="Giảm số người">−</button>
-              <input id="people" name="people" type="number" inputmode="numeric" min="1" max="20" value="2" required aria-describedby="err-people">
-              <button type="button" class="step" data-dir="1" aria-label="Tăng số người">+</button>
-            </div>
-            <p class="field-error" id="err-people" hidden></p>
-          </div>
-          <div class="field">
-            <label for="budget">Ngân sách cả nhóm</label>
-            <div class="money-input">
-              <input id="budget" name="budget" type="number" inputmode="numeric" min="100000" step="100000" value="5000000" required aria-describedby="budget-hint err-budget">
-              <span class="unit" aria-hidden="true">đ</span>
-            </div>
-            <p class="hint" id="budget-hint"></p>
-            <p class="field-error" id="err-budget" hidden></p>
-          </div>
-        </div>
-
-        <div class="presets" id="budget-presets" aria-label="Chọn nhanh ngân sách">
-          <button type="button" class="chip" data-v="2000000">2 triệu</button>
-          <button type="button" class="chip" data-v="5000000">5 triệu</button>
-          <button type="button" class="chip" data-v="10000000">10 triệu</button>
-          <button type="button" class="chip" data-v="20000000">20 triệu</button>
-        </div>
-
-        <fieldset class="field interests">
-          <legend>Sở thích <span class="optional">(không bắt buộc)</span></legend>
-          <div class="chips toggles" id="interest-chips">
-            <button type="button" class="chip" aria-pressed="false">Ẩm thực địa phương</button>
-            <button type="button" class="chip" aria-pressed="false">Cà phê</button>
-            <button type="button" class="chip" aria-pressed="false">Thiên nhiên</button>
-            <button type="button" class="chip" aria-pressed="false">Văn hóa, lịch sử</button>
-            <button type="button" class="chip" aria-pressed="false">Chụp ảnh</button>
-            <button type="button" class="chip" aria-pressed="false">Nghỉ dưỡng</button>
-            <button type="button" class="chip" aria-pressed="false">Mua sắm</button>
-            <button type="button" class="chip" aria-pressed="false">Phiêu lưu</button>
-            <button type="button" class="chip" aria-pressed="false">Đi cùng trẻ nhỏ</button>
-          </div>
-          <label for="interests" class="sr-only">Sở thích khác</label>
-          <input id="interests" name="interests" type="text" maxlength="300" placeholder="Hoặc tự mô tả: không muốn đi bộ nhiều, thích đồ chay…" autocomplete="off">
-          <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Đừng nhập thông tin cá nhân (tên, số điện thoại, địa chỉ nhà). Nội dung form được gửi tới nhà cung cấp AI để tạo lịch trình. <a href="legal.html#quyen-rieng-tu">Xem chi tiết</a></span></p>
-        </fieldset>
-
-        <button type="submit" id="submit-btn" class="btn primary lg">
-          <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> Tạo lịch trình
-        </button>
-      </form>
-    </section>
-
-    <section class="wrap output" aria-live="polite" id="output">
-      <div id="empty" class="empty">
-        <div id="how">
-          <h2>Cách Wayly làm việc</h2>
-          <ol class="steps">
-            <li data-reveal><span class="n">1</span><div><strong>Nhập chuyến đi</strong><p>Điểm đến, số ngày, số người và ngân sách của cả nhóm.</p></div></li>
-            <li data-reveal><span class="n">2</span><div><strong>Nhận lịch trình có chi phí</strong><p>Mỗi ngày chia theo giờ, tổng tiền được so với ngân sách.</p></div></li>
-            <li data-reveal><span class="n">3</span><div><strong>Chỉnh bằng câu lệnh</strong><p>Ví dụ “giảm chi phí ngày 2” hoặc “thêm một quán cà phê”.</p></div></li>
-          </ol>
-        </div>
-        <div id="samples" class="samples">
-          <h2>Xem thử lịch trình mẫu</h2>
-          <p class="muted">Không cần nhập gì. Dữ liệu mẫu chỉ để thử giao diện.</p>
-          <div class="sample-grid">
-            <button type="button" class="sample-card" data-reveal data-sample="dalat"><strong>Đà Lạt</strong><span>2 ngày · cà phê, săn mây, chợ đêm</span></button>
-            <button type="button" class="sample-card" data-reveal data-sample="danang"><strong>Đà Nẵng và Hội An</strong><span>3 ngày · biển, Bà Nà, phố cổ</span></button>
-            <button type="button" class="sample-card" data-reveal data-sample="hanoi"><strong>Hà Nội</strong><span>2 ngày · phố cổ, ẩm thực, văn hóa</span></button>
-          </div>
-        </div>
-        <div class="features" data-reveal>
-          <h2>Vì sao dùng Wayly</h2>
-          <div class="feat-grid">
-            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wallet"/></svg></span><strong>Theo đúng ngân sách</strong><p>Chi phí từng mục được cộng lại và so với ngân sách cả nhóm, vượt là có cảnh báo.</p></div>
-            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-route"/></svg></span><strong>Lịch trình theo giờ</strong><p>Mỗi ngày chia thành các khung giờ rõ ràng, xem được từng ngày hoặc toàn bộ chuyến đi.</p></div>
-            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-edit"/></svg></span><strong>Chỉnh bằng một câu</strong><p>Gõ “bỏ bảo tàng ngày 2, thêm quán cà phê”, chỉ phần được yêu cầu thay đổi.</p></div>
-            <div class="feat" data-reveal><span class="badge"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-shield"/></svg></span><strong>Riêng tư</strong><p>Dùng thử không cần đăng ký. Lịch trình chỉ được lưu khi bạn đăng nhập và chọn Lưu.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="loading" class="loading" hidden>
         <div class="loading-head">
           <div class="spinner" aria-hidden="true"></div>
-          <div>
-            <p class="loading-title" id="loading-title">Đang lập lịch trình…</p>
-            <p class="loading-sub">Thường mất 10 đến 30 giây. <span id="elapsed"></span></p>
-          </div>
+          <div><p class="loading-title" id="loading-title">Đang lập lịch trình…</p><p class="hint">Thường mất 10 đến 30 giây. <span id="elapsed"></span></p></div>
           <button type="button" id="cancel-btn" class="btn ghost">Hủy</button>
         </div>
-        <ul class="progress" id="progress" aria-hidden="true">
-          <li>Phân tích yêu cầu</li>
-          <li>Lập lịch từng ngày</li>
-          <li>Ước tính chi phí</li>
-          <li>Kiểm tra kết quả</li>
-        </ul>
+        <ul class="progress" id="progress" aria-hidden="true"><li>Phân tích yêu cầu</li><li>Lập lịch từng ngày</li><li>Ước tính chi phí</li><li>Kiểm tra kết quả</li></ul>
         <div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
 
       <div id="error" class="error" hidden role="alert">
-        <svg class="ic big" aria-hidden="true"><use href="#i-alert"/></svg>
+        <svg class="ic xl" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg>
         <div>
           <p id="error-msg" class="error-title"></p>
           <ul id="error-details"></ul>
-          <div class="error-actions">
-            <button type="button" id="error-sample-btn" class="btn secondary">Xem lịch trình mẫu</button>
-          </div>
+          <div class="btn-row error-actions"><button type="button" id="error-sample-btn" class="btn ghost" data-sample="dalat">Xem lịch trình mẫu</button></div>
         </div>
       </div>
 
       <article id="result" hidden>
-        <header class="r-head">
-          <div class="r-title">
-            <p id="r-meta" class="eyebrow dark"></p>
-            <h2 id="r-destination" tabindex="-1"></h2>
+        <header class="trip-banner">
+          <img id="r-cover" src="/img/sunset.webp" alt="" width="1376" height="768">
+          <div class="trip-title">
+            <p id="r-tag" class="pill pill-sun"></p>
+            <h1 id="r-destination" tabindex="-1"></h1>
+            <p id="r-total-line" class="total-line"></p>
             <p id="r-summary" class="summary"></p>
           </div>
-          <div class="toolbar" role="group" aria-label="Thao tác với lịch trình">
-            <button type="button" id="save-btn" class="btn primary sm"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Lưu vào tài khoản</button>
-            <button type="button" id="copy-btn" class="btn secondary sm"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Sao chép</button>
-            <button type="button" id="download-btn" class="btn secondary sm"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg> Tải JSON</button>
-            <button type="button" id="print-btn" class="btn secondary sm"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg> In / Lưu PDF</button>
-            <button type="button" id="new-btn" class="btn ghost sm"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Lịch trình mới</button>
+          <div class="banner-actions">
+            <button type="button" id="save-btn" class="btn accent"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-bookmark"/></svg> Lưu</button>
+            <button type="button" id="download-btn" class="btn light"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-download"/></svg> Tải JSON</button>
           </div>
         </header>
 
-        <div class="ai-note" role="note">
-          <svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>
-          <p><strong>Nội dung do AI tạo.</strong> Giá, giờ mở cửa và địa điểm chỉ là gợi ý tham khảo. Hãy kiểm tra lại trước khi đi.</p>
+        <div class="toolbar" role="group" aria-label="Thao tác khác">
+          <button type="button" id="copy-btn" class="btn ghost sm"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-copy"/></svg> Sao chép</button>
+          <button type="button" id="print-btn" class="btn ghost sm"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-print"/></svg> In / Lưu PDF</button>
+          <button type="button" id="new-btn" class="btn ghost sm"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-plus"/></svg> Lịch trình mới</button>
         </div>
 
+        <div class="ai-note" role="note"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-info"/></svg><p><strong>Lưu ý:</strong> Nội dung do AI tạo, chi phí là ước tính, vui lòng kiểm tra lại trước khi đi. Ảnh chỉ mang tính minh hoạ.</p></div>
         <ul id="r-warnings" class="warnings"></ul>
 
-        <div class="r-grid">
-          <div class="r-main">
-            <div class="tabs" id="day-tabs" role="tablist" aria-label="Chọn ngày"></div>
+        <div class="plan-grid">
+          <div class="plan-main">
+            <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Chọn ngày"></div>
             <div id="r-days"></div>
-            <section id="r-tips-box" class="tips" hidden>
-              <h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Lưu ý</h3>
-              <ul id="r-tips"></ul>
-            </section>
+            <section id="r-tips-box" class="card tips" hidden><h3><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-info"/></svg> Mẹo cho chuyến đi</h3><ul id="r-tips"></ul></section>
           </div>
-
-          <aside class="r-side">
+          <aside class="plan-side">
             <section class="card budget" id="budget-box" aria-labelledby="budget-title">
-              <h3 id="budget-title">Chi phí ước tính</h3>
-              <div class="ring-wrap">
-                <svg class="ring" viewBox="0 0 120 120" role="img" id="ring" aria-label="Mức dùng ngân sách">
-                  <circle class="ring-bg" cx="60" cy="60" r="52"/>
-                  <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
-                </svg>
-                <div class="ring-text"><strong id="ring-pct">0%</strong><span>ngân sách</span></div>
-              </div>
-              <p class="total" id="r-total"></p>
-              <div class="budget-line">
-                <span id="r-budget"></span>
-                <strong id="r-remaining"></strong>
-              </div>
+              <div class="panel-head"><h3 id="budget-title">Tổng chi phí dự kiến</h3><span id="r-remaining" class="pill"></span></div>
+              <p class="total"><strong id="r-total"></strong><span id="r-budget"></span></p>
+              <div class="meter" id="meter" role="img"><span id="meter-fill"></span></div>
+              <p class="hint" id="meter-text"></p>
               <ul class="day-bars" id="day-bars"></ul>
             </section>
-
             <section class="card edit" aria-labelledby="edit-title">
-              <h3 id="edit-title"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg> Chỉnh sửa bằng câu lệnh</h3>
+              <div class="panel-head"><h3 id="edit-title">Bạn muốn chỉnh gì?</h3><span class="pill pill-sky">AI tiếng Việt</span></div>
               <form id="edit-form" novalidate>
                 <label for="instruction" class="sr-only">Yêu cầu chỉnh sửa</label>
-                <textarea id="instruction" rows="2" maxlength="300" placeholder="Ví dụ: bỏ bảo tàng ngày 2, thêm một quán cà phê"></textarea>
-                <div class="chips" id="chips">
-                  <button type="button" class="chip">Giảm chi phí</button>
-                  <button type="button" class="chip">Bớt di chuyển</button>
-                  <button type="button" class="chip">Thêm quán cà phê</button>
-                  <button type="button" class="chip">Thêm hoạt động miễn phí</button>
-                  <button type="button" class="chip">Thêm thời gian nghỉ</button>
-                </div>
+                <textarea id="instruction" rows="3" maxlength="300" placeholder="Ví dụ: bỏ bảo tàng ngày 2, thêm một quán cà phê"></textarea>
+                <div class="chips" id="chips"><button type="button" class="chip">Giảm chi phí</button><button type="button" class="chip">Bớt di chuyển</button><button type="button" class="chip">Thêm quán cà phê</button><button type="button" class="chip">Thêm hoạt động miễn phí</button><button type="button" class="chip">Thêm thời gian nghỉ</button></div>
                 <p class="field-error" id="err-instruction" hidden></p>
-                <button type="submit" id="edit-btn" class="btn primary">Áp dụng chỉnh sửa</button>
+                <div class="submit-row"><span class="hint" data-count="instruction">0/300</span><button type="submit" id="edit-btn" class="btn accent"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-wand"/></svg> Áp dụng lệnh</button></div>
               </form>
             </section>
           </aside>
         </div>
-
         <p class="print-only">Tạo bởi Wayly. Nội dung do AI tạo, giá và địa điểm chỉ mang tính tham khảo.</p>
       </article>
-    </section>
-    <section class="wrap fb" id="feedback" data-reveal aria-labelledby="fb-title">
-      <h2 id="fb-title">Góp ý cho Wayly</h2>
-      <p class="hint">Giúp mình cải thiện sản phẩm. Đừng nhập thông tin cá nhân nhạy cảm.</p>
-      <form id="fb-form" novalidate>
-        <label for="fb-msg">Nội dung góp ý</label>
-        <textarea id="fb-msg" maxlength="1000" rows="4" required></textarea>
-        <div id="fb-email-wrap"><label for="fb-email">Email liên hệ (không bắt buộc)</label>
-        <input id="fb-email" type="email" maxlength="254" autocomplete="email"></div>
-        <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
-        <button type="submit" class="btn secondary">Gửi góp ý</button>
-      </form>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-grid">
-      <div>
-        <p class="foot-brand"><img class="logo" src="/logo.svg" width="28" height="28" alt="">Wayly</p>
-        <p>Nội dung do AI tạo. Hãy kiểm tra lại giá, giờ mở cửa và địa điểm trước khi đi.</p>
-      </div>
-      <nav aria-label="Liên kết chân trang">
-        <a href="legal.html#dieu-khoan">Điều khoản sử dụng</a>
-        <a href="legal.html#quyen-rieng-tu">Quyền riêng tư</a>
-      </nav>
     </div>
-  </footer>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <footer class="foot" id="site-footer"></footer>
+  <script type="module" src="/src/shell.js"></script>
   <script type="module" src="/src/main.js"></script>
-<script type="module" src="/src/ui.js"></script>
 </body>
 </html>

@@ -1,10 +1,51 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản trị · Wayly</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/src/style.css"><link rel="stylesheet" href="/src/admin.css"><link rel="stylesheet" href="/src/polish.css"></head>
-<body class="ad"><nav class="ad-nav" aria-label="Quản trị"><div class="ad-brand"><img class="logo" src="/logo.svg" width="36" height="36" alt=""><span>Wayly</span> <b>ADMIN</b></div><a href="#tong-quan" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-grid"/></svg>Tổng quan</a><a href="#nguoi-dung"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-users"/></svg>Người dùng</a><a href="#phan-hoi"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-message"/></svg>Phản hồi</a><span class="sp"></span><a href="/"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-home"/></svg>Về trang chủ</a><a href="#" id="logout"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-logout"/></svg>Đăng xuất</a></nav>
-<main class="ad-wrap"><header class="ad-top"><div><h1>Tổng quan</h1><p id="updated"></p></div><div class="ad-user"><span id="me"></span><span class="ad-av" id="av">A</span></div></header>
-<p class="ad-note" id="msg" role="alert" hidden></p>
-<section class="ad-stats" id="tong-quan"><div class="ad-card ad-stat"><svg class="st-ico" aria-hidden="true"><use href="/icons.svg#i-bolt"/></svg><span>Lượt gọi AI hôm nay</span><strong id="s-ai">–</strong><small id="s-ai-sub"></small></div><div class="ad-card ad-stat"><svg class="st-ico" aria-hidden="true"><use href="/icons.svg#i-users"/></svg><span>Người dùng</span><strong id="s-users">–</strong><small id="s-users-sub"></small></div><div class="ad-card ad-stat"><svg class="st-ico" aria-hidden="true"><use href="/icons.svg#i-map"/></svg><span>Lịch trình đã lưu</span><strong id="s-trips">–</strong><small>Của tất cả tài khoản</small></div><div class="ad-card ad-stat"><svg class="st-ico" aria-hidden="true"><use href="/icons.svg#i-message"/></svg><span>Phản hồi chưa đọc</span><strong id="s-fb">–</strong><small>Xem danh sách bên dưới</small></div></section>
-<div class="ad-grid"><section class="ad-card"><h2>Lượt gọi AI 7 ngày qua</h2><div class="ad-chart" id="chart" role="img" aria-label="Biểu đồ cột lượt gọi AI theo ngày"></div><div class="ad-days" id="days"></div></section><section class="ad-card" id="phan-hoi"><h2>Phản hồi mới nhất</h2><ul class="ad-fb" id="fb"></ul></section></div>
-<section class="ad-card" id="nguoi-dung"><h2>Người dùng</h2><div class="ad-tools"><input id="q" type="search" placeholder="Tìm theo email" aria-label="Tìm người dùng theo email"></div><div class="ad-tbl"><table><thead><tr><th scope="col">Email</th><th scope="col">Ngày đăng ký</th><th scope="col">Vai trò</th><th scope="col" class="n">Lịch trình</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-</main>
-<script type="module" src="/src/admin.js"></script><script type="module" src="/src/ui.js"></script>
-</body></html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị · Wayly</title>
+  <meta name="theme-color" content="#0A4D68">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/commissioner-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/fonts.css">
+  <link rel="stylesheet" href="/src/app.css">
+  <link rel="stylesheet" href="/src/fx.css">
+</head>
+<body class="pg-admin" data-nav="admin">
+  <a class="skip" href="#main">Bỏ qua, đến nội dung chính</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="page-head"><div><h1>Bảng điều khiển Quản trị</h1><p><span>Người dùng, phản hồi và lượt gọi AI 7 ngày gần nhất.</span> <span id="updated"></span></p></div><span class="pill pill-sky"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-user"/></svg> <span id="me"></span></span></div>
+    <p class="alert bad show" id="msg" role="alert" hidden></p>
+    <div class="admin-grid">
+      <nav class="card admin-nav" aria-label="Quản trị">
+        <button type="button" data-tab="thong-ke" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-chart"/></svg> Thống kê</button>
+        <button type="button" data-tab="nguoi-dung"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-users"/></svg> Người dùng</button>
+        <button type="button" data-tab="phan-hoi"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-message"/></svg> Phản hồi <b class="badge" id="nav-fb" hidden></b></button>
+        <button type="button" id="logout" class="danger"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-logout"/></svg> Đăng xuất</button>
+      </nav>
+      <div class="admin-main">
+        <section data-panel="thong-ke">
+          <div class="quota" id="quota" hidden role="status"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-alert"/></svg><div><strong id="quota-title"></strong><p id="quota-text"></p></div></div>
+          <div class="stats">
+            <div class="card stat"><span>Lượt gọi AI hôm nay</span><strong id="s-ai">–</strong><small id="s-ai-sub"></small></div>
+            <div class="card stat"><span>Người dùng</span><strong id="s-users">–</strong><small id="s-users-sub"></small></div>
+            <div class="card stat"><span>Lịch trình đã lưu</span><strong id="s-trips">–</strong><small>Của tất cả tài khoản</small></div>
+            <div class="card stat"><span>Phản hồi chưa đọc</span><strong id="s-fb">–</strong><small>Xem ở mục Phản hồi</small></div>
+          </div>
+          <div class="card"><div class="panel-head"><h2>Lượt gọi AI 7 ngày</h2><span class="pill pill-sky" id="limit"></span></div><ul class="usage" id="chart"></ul></div>
+          <div class="card table-card"><table><thead><tr><th scope="col">Ngày</th><th scope="col" class="n">Lượt gọi AI</th><th scope="col" class="n">So với trần ngày</th></tr></thead><tbody id="usage-rows"></tbody></table></div>
+        </section>
+        <section data-panel="nguoi-dung" hidden>
+          <div class="card with-icon search"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-search"/></svg><input id="q" type="search" placeholder="Tìm theo email…" aria-label="Tìm người dùng theo email"></div>
+          <div class="card table-card"><table><thead><tr><th scope="col">Email</th><th scope="col">Ngày đăng ký</th><th scope="col">Vai trò</th><th scope="col" class="n">Lịch trình</th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+        <section data-panel="phan-hoi" hidden><div class="card"><h2>Phản hồi mới nhất</h2><ul class="fb-list" id="fb"></ul></div></section>
+      </div>
+    </div>
+  </main>
+  <footer class="foot" id="site-footer"></footer>
+  <script type="module" src="/src/shell.js"></script>
+  <script type="module" src="/src/admin.js"></script>
+</body>
+</html>

@@ -1,4 +1,6 @@
-import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
+import { api, getToken, ApiError } from './session.js';
+import { el, icon, num, money } from './dom.js';
+import { categorize, coverFor } from './category.js';
 
 (function () {
   'use strict';
@@ -8,40 +10,30 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
 
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
-  const nf = new Intl.NumberFormat('vi-VN');
-  const money = (n) => nf.format(Math.round(n || 0)) + ' đ';
   const STORE_KEY = 'wayly.session.v1';
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-  const RING_LEN = 2 * Math.PI * 52;
 
   let current = null;     // kết quả mới nhất từ server
   let budget = 0;
   let people = 0;
-  let activeDay = 'all';  // 'all' hoặc số ngày
+  let tag = '';           // sở thích của chuyến đang xem
+  let activeDay = 1;      // 'all' hoặc số ngày
+  let isLoading = false;
   let viewBeforeLoading = 'empty';
   let aborter = null;
   let loadingTimers = [];
 
-  // ---------- tiện ích DOM (chỉ dùng textContent: nội dung AI không bao giờ chạy như HTML) ----------
-  function el(tag, opts, children) {
-    const node = document.createElement(tag);
-    if (opts) {
-      if (opts.className) node.className = opts.className;
-      if (opts.text != null) node.textContent = opts.text;
-      if (opts.attrs) Object.keys(opts.attrs).forEach((k) => node.setAttribute(k, opts.attrs[k]));
-    }
-    (children || []).forEach((c) => c && node.append(c));
-    return node;
-  }
+  // ---------- chuyển màn hình ----------
 
-  function icon(name) {
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'ic');
-    svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS(SVG_NS, 'use');
-    use.setAttribute('href', '#i-' + name);
-    svg.append(use);
-    return svg;
+  function setView(view, push) {
+    const plan = view === 'plan';
+    $('#view-create').hidden = plan;
+    $('#view-plan').hidden = !plan;
+    document.querySelectorAll('.nav a').forEach((a) => {
+      if (a.dataset.key === view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    const hash = plan ? '#lich-trinh' : '#tao';
+    if (push && location.hash !== hash) history.pushState(null, '', hash);
   }
 
   function show(which) {
@@ -62,7 +54,7 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
   // ---------- lưu tạm trong tab (sessionStorage), tự xóa khi đóng tab ----------
   function saveSession() {
     try {
-      if (current) sessionStorage.setItem(STORE_KEY, JSON.stringify({ result: current, budget: budget, people: people }));
+      if (current) sessionStorage.setItem(STORE_KEY, JSON.stringify({ result: current, budget: budget, people: people, tag: tag }));
     } catch (e) { /* bỏ qua: trình duyệt chặn lưu trữ */ }
   }
   function clearSession() {
@@ -110,7 +102,9 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
 
   // ---------- trạng thái chờ ----------
   function startLoading(title) {
-    viewBeforeLoading = !$('#result').hidden ? 'result' : 'empty';
+    viewBeforeLoading = $('#view-plan').hidden ? 'create' : 'plan';
+    isLoading = true;
+    setView('plan', true);
     $('#loading-title').textContent = title;
     show('loading');
     const steps = $$('#progress li');
@@ -129,12 +123,19 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
       const s = Math.round((Date.now() - started) / 1000);
       elapsed.textContent = s >= 5 ? 'Đã chờ ' + s + ' giây.' : '';
     }, 1000));
-    $('#loading').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    window.scrollTo(0, 0);
   }
   function stopLoading() {
     loadingTimers.forEach(clearInterval);
     loadingTimers = [];
     aborter = null;
+    isLoading = false;
+  }
+
+  // Người dùng bấm Hủy: quay về đúng màn hình trước đó
+  function restoreAfterCancel() {
+    show(current ? 'result' : 'empty');
+    if (viewBeforeLoading === 'create') setView('create', true);
   }
 
   function setBusy(busy) {
@@ -152,47 +153,96 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     $('#error-msg').textContent = err.message;
     $('#error-details').replaceChildren(...(err.details || []).map((d) => el('li', { text: d })));
     if (canGoBack && current) {
-      const back = el('button', { className: 'btn secondary', text: 'Quay lại lịch trình hiện tại', attrs: { type: 'button', id: 'back-btn' } });
+      const back = el('button', { className: 'btn ghost', text: 'Quay lại lịch trình hiện tại', attrs: { type: 'button', id: 'back-btn' } });
       back.addEventListener('click', () => render(current));
       $('.error-actions').prepend(back);
     }
     show('error');
-    $('#error').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'nearest' });
+    setView('plan', true);
+    window.scrollTo(0, 0);
   }
 
   // ---------- hiển thị kết quả ----------
-  function stopItem(x) {
+  function stopItem(x, day, index) {
+    const cat = categorize(x);
     const free = !(x.estimatedCostVnd > 0);
-    return el('li', { className: 'stop' }, [
-      el('span', { className: 't', text: x.time }),
-      el('span', { className: 'rail' }),
-      el('div', { className: 'body' }, [
-        el('p', { className: 'place', text: x.place }),
-        el('p', { className: 'act', text: x.activity })
-      ]),
+    const thumb = cat.photo
+      ? el('img', { className: 'thumb', attrs: { src: cat.photo, alt: '', width: '96', height: '96', loading: 'lazy' } })
+      : el('span', { className: 'thumb thumb-ic' }, [icon(cat.key)]);
+    const side = el('div', { className: 'stop-side' }, [
       el('span', { className: 'cost' + (free ? ' free' : ''), text: free ? 'Miễn phí' : money(x.estimatedCostVnd) })
+    ]);
+    const edit = el('button', { className: 'price-btn', attrs: { type: 'button', 'aria-label': 'Sửa giá: ' + x.activity } }, [icon('edit'), el('span', { text: 'Sửa giá' })]);
+    edit.addEventListener('click', () => openPriceEditor(side, x, day, index));
+    side.append(edit);
+    return el('li', { className: 'stop c-' + cat.key }, [
+      el('div', { className: 'stop-card' }, [
+        thumb,
+        el('div', { className: 'stop-body' }, [
+          el('span', { className: 'time' }, [icon(cat.key), el('span', { text: x.time })]),
+          el('h4', { text: x.activity }),
+          el('p', { text: x.place })
+        ]),
+        side
+      ])
     ]);
   }
 
+  // Sửa giá một hoạt động ngay trên máy (không tốn lượt gọi AI)
+  function openPriceEditor(side, x, day, index) {
+    const input = el('input', { attrs: { type: 'text', inputmode: 'numeric', maxlength: '13', 'aria-label': 'Chi phí mới (₫)' } });
+    input.value = num(x.estimatedCostVnd);
+    input.addEventListener('input', () => formatMoneyInput(input));
+    const form = el('form', { className: 'price-form' }, [
+      input,
+      el('button', { className: 'btn primary sm', text: 'Lưu', attrs: { type: 'submit' } }),
+      el('button', { className: 'btn ghost sm', text: 'Hủy', attrs: { type: 'button' } })
+    ]);
+    const close = () => {
+      $('#result').classList.add('quiet');
+      render(current, { keepTab: true, silent: true });
+      const again = $('.day[data-day="' + day + '"]').querySelectorAll('.price-btn')[index];
+      if (again) again.focus({ preventScroll: true });
+    };
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      updatePrice(day, index, parseMoney(input.value));
+      close();
+      toast('Đã cập nhật giá');
+    });
+    form.lastChild.addEventListener('click', close);
+    form.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); });
+    side.replaceChildren(form);
+    input.select();
+  }
+
+  function updatePrice(dayNo, index, value) {
+    const days = current.itinerary.days;
+    const day = days.find((d) => d.day === dayNo);
+    day.items[index].estimatedCostVnd = Math.min(value, 1000000000);
+    day.dayCostVnd = day.items.reduce((n, i) => n + (i.estimatedCostVnd || 0), 0);
+    current.totalCostVnd = days.reduce((n, d) => n + d.dayCostVnd, 0);
+    current.overBudget = current.budgetVnd > 0 && current.totalCostVnd > current.budgetVnd;
+    current.overByVnd = current.overBudget ? current.totalCostVnd - current.budgetVnd : 0;
+  }
+
   function dayCard(d) {
-    const card = el('section', { className: 'day', attrs: { 'data-day': String(d.day), role: 'tabpanel' } }, [
+    return el('section', { className: 'day', attrs: { 'data-day': String(d.day), role: 'tabpanel' } }, [
       el('div', { className: 'day-head' }, [
-        el('span', { className: 'day-num', text: String(d.day) }),
-        el('div', null, [
-          el('h3', { text: d.title || ('Ngày ' + d.day) }),
-          el('p', { className: 'day-sub', text: 'Ngày ' + d.day + ' · ' + d.items.length + ' hoạt động' })
-        ]),
+        el('h3', { text: 'Ngày ' + d.day + (d.title ? ' · ' + d.title : '') }),
         el('p', { className: 'day-cost', text: money(d.dayCostVnd) })
       ]),
-      el('ol', { className: 'stops' }, d.items.map(stopItem))
+      el('ol', { className: 'stops' }, d.items.map((x, i) => stopItem(x, d.day, i)))
     ]);
-    return card;
   }
 
   function renderTabs(days) {
     const tabs = $('#day-tabs');
-    const make = (key, label) => {
-      const b = el('button', { className: 'tab', text: label, attrs: { type: 'button', role: 'tab', 'data-key': String(key) } });
+    const make = (key, label, cost) => {
+      const b = el('button', { className: 'tab', attrs: { type: 'button', role: 'tab', 'data-key': String(key) } }, [
+        el('span', { text: label }),
+        cost == null ? null : el('small', { text: money(cost) })
+      ]);
       b.addEventListener('click', () => selectDay(key));
       b.addEventListener('keydown', (ev) => {
         const list = $$('.tab', tabs);
@@ -210,12 +260,13 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
       });
       return b;
     };
-    const buttons = [make('all', 'Tất cả')].concat(days.map((d) => make(d.day, 'Ngày ' + d.day)));
+    const buttons = days.map((d) => make(d.day, 'Ngày ' + d.day, d.dayCostVnd));
+    if (days.length > 1) buttons.push(make('all', 'Tất cả'));
     tabs.replaceChildren(...buttons);
-    tabs.hidden = days.length < 2;
   }
 
   function selectDay(key) {
+    if (key !== activeDay) $('#result').classList.remove('quiet');
     activeDay = key;
     $$('#day-tabs .tab').forEach((b) => {
       const on = b.dataset.key === String(key);
@@ -227,40 +278,32 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
 
   function renderBudget(result) {
     const days = result.itinerary.days;
+    const has = result.budgetVnd > 0;
     $('#budget-box').classList.toggle('over', result.overBudget);
     $('#r-total').textContent = money(result.totalCostVnd);
-
-    const fg = $('#ring-fg');
-    if (result.budgetVnd > 0) {
-      const ratio = result.totalCostVnd / result.budgetVnd;
-      const pct = Math.round(ratio * 100);
-      const shown = Math.min(1, ratio) * RING_LEN;
-      fg.style.strokeDasharray = shown.toFixed(1) + ' ' + RING_LEN.toFixed(1);
-      $('#ring-pct').textContent = pct + '%';
-      $('#ring').setAttribute('aria-label', 'Đã dùng ' + pct + '% ngân sách');
-      $('#r-budget').textContent = 'Ngân sách ' + money(result.budgetVnd);
-      $('#r-remaining').textContent = result.overBudget
-        ? 'Vượt ' + money(result.overByVnd)
-        : 'Còn ' + money(result.budgetVnd - result.totalCostVnd);
-    } else {
-      fg.style.strokeDasharray = '0 ' + RING_LEN.toFixed(1);
-      $('#ring-pct').textContent = '–';
-      $('#ring').setAttribute('aria-label', 'Không có ngân sách để so sánh');
-      $('#r-budget').textContent = '';
-      $('#r-remaining').textContent = '';
-    }
+    $('#r-budget').textContent = has ? '/ ' + money(result.budgetVnd) : '';
+    const badge = $('#r-remaining');
+    badge.hidden = !has;
+    badge.className = 'pill ' + (result.overBudget ? 'pill-bad' : 'pill-ok');
+    badge.replaceChildren(icon(result.overBudget ? 'alert' : 'check'), el('span', {
+      text: result.overBudget ? 'Vượt ' + money(result.overByVnd) : 'Còn dư ' + money(result.budgetVnd - result.totalCostVnd)
+    }));
+    const pct = has ? Math.round((result.totalCostVnd / result.budgetVnd) * 100) : 0;
+    $('#meter').hidden = !has;
+    $('#meter').setAttribute('aria-label', 'Đã dùng ' + pct + '% ngân sách');
+    $('#meter-fill').style.width = Math.min(100, pct) + '%';
+    $('#meter-text').textContent = has ? 'Đã dùng ' + pct + '% ngân sách' : '';
 
     const max = Math.max(1, ...days.map((d) => d.dayCostVnd));
-    const rows = days.map((d) => {
-      const fill = el('span', { className: 'bar-fill' });
+    $('#day-bars').replaceChildren(...days.map((d) => {
+      const fill = el('span');
       fill.style.width = Math.round((d.dayCostVnd / max) * 100) + '%';
-      return el('li', { className: 'bar-row' }, [
+      return el('li', null, [
         el('span', { text: 'Ngày ' + d.day }),
         el('span', { className: 'bar-track' }, [fill]),
         el('span', { text: money(d.dayCostVnd) })
       ]);
-    });
-    $('#day-bars').replaceChildren(...rows);
+    }));
     $('#day-bars').hidden = days.length < 2;
   }
 
@@ -268,17 +311,25 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     clearBackButton();
     current = result;
     const it = result.itinerary;
-    const stops = it.days.reduce((n, d) => n + d.items.length, 0);
     const keepTab = opts && opts.keepTab && (activeDay === 'all' || it.days.some((d) => d.day === activeDay));
-    if (!keepTab) activeDay = 'all';
+    if (!keepTab) activeDay = it.days[0].day;
 
-    const meta = [it.days.length + ' ngày', stops + ' hoạt động'];
-    if (people > 0) meta.splice(1, 0, people + ' người');
-    $('#r-meta').textContent = meta.join(' · ');
-    $('#r-destination').textContent = it.destination;
+    const stops = it.days.reduce((n, d) => n + d.items.length, 0);
+    const title = [it.destination, it.days.length + ' ngày'];
+    if (people > 0) title.push(people + ' người');
+    $('#r-destination').textContent = title.join(' · ');
+    $('#r-tag').textContent = tag || stops + ' hoạt động';
+    $('#r-total-line').textContent = 'Tổng ước tính: ' + money(result.totalCostVnd) +
+      (result.budgetVnd > 0 ? ' / Ngân sách: ' + money(result.budgetVnd) : '');
     $('#r-summary').textContent = it.summary;
+    $('#r-cover').src = coverFor(it.destination);
 
-    $('#r-warnings').replaceChildren(...result.warnings.map((w) => el('li', { text: w, className: /vượt/i.test(w) ? 'bad' : '' })));
+    // Cảnh báo vượt ngân sách được viết lại theo số hiện tại (có thể đã sửa giá)
+    const warnings = result.warnings.filter((w) => !/vượt ngân sách/i.test(w)).map((w) => el('li', { text: w }));
+    if (result.overBudget) {
+      warnings.push(el('li', { className: 'bad', text: 'Chi phí ước tính vượt ngân sách ' + money(result.overByVnd) + '. Bạn có thể nhờ AI giảm chi phí ở ô chỉnh sửa.' }));
+    }
+    $('#r-warnings').replaceChildren(...warnings);
     $('#r-days').replaceChildren(...it.days.map(dayCard));
     renderTabs(it.days);
     selectDay(activeDay);
@@ -291,7 +342,8 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     show('result');
     saveSession();
     if (!(opts && opts.silent)) {
-      $('#result').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+      setView('plan', true);
+      window.scrollTo(0, 0);
       $('#r-destination').focus({ preventScroll: true });
     }
   }
@@ -314,7 +366,7 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     const dest = $('#destination').value.trim();
     const days = parseInt($('#days').value, 10);
     const ppl = parseInt($('#people').value, 10);
-    const bud = parseInt($('#budget').value, 10);
+    const bud = parseMoney($('#budget').value);
     const errors = [
       ['destination', dest ? '' : 'Hãy nhập điểm đến.'],
       ['days', days >= 1 && days <= 10 ? '' : 'Số ngày từ 1 đến 10.'],
@@ -349,15 +401,20 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     ev.preventDefault();
     const body = validateTrip();
     if (!body) return;
-    budget = body.budgetVnd;
-    people = body.people;
+    const trip = body;
     aborter = new AbortController();
     setBusy(true);
     startLoading('Đang lập lịch trình cho ' + body.destination + '…');
     try {
-      render(await post('/api/itinerary', body, aborter.signal));
+      const result = await post('/api/itinerary', trip, aborter.signal);
+      // Chỉ đổi thông tin chuyến đang xem khi đã tạo thành công
+      budget = trip.budgetVnd;
+      people = trip.people;
+      tag = trip.interests;
+      render(result);
+      window.dispatchEvent(new Event('wayly:celebrate'));
     } catch (err) {
-      if (err && err.aborted) { show(viewBeforeLoading); } else { showError(err, false); }
+      if (err && err.aborted) { restoreAfterCancel(); } else { showError(err, false); }
     } finally {
       stopLoading();
       setBusy(false);
@@ -391,10 +448,11 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
         budgetVnd: budget
       }, aborter.signal);
       $('#instruction').value = '';
+      $('#instruction').dispatchEvent(new Event('wayly:sync'));
       render(result, { keepTab: true });
       toast('Đã áp dụng chỉnh sửa');
     } catch (err) {
-      if (err && err.aborted) { show(viewBeforeLoading); } else { showError(err, true); }   // giữ lịch trình cũ để thử lại
+      if (err && err.aborted) { restoreAfterCancel(); } else { showError(err, true); }   // giữ lịch trình cũ để thử lại
     } finally {
       stopLoading();
       setBusy(false);
@@ -405,6 +463,7 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     chip.addEventListener('click', () => {
       const box = $('#instruction');
       box.value = chip.textContent;
+      box.dispatchEvent(new Event('wayly:sync'));
       $('#err-instruction').hidden = true;
       box.removeAttribute('aria-invalid');
       box.focus();
@@ -433,51 +492,67 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
 
   const budgetInput = $('#budget');
   function updateBudgetUi() {
-    const v = parseInt(budgetInput.value, 10);
+    const v = parseMoney(budgetInput.value);
     const d = parseInt($('#days').value, 10);
     const p = parseInt($('#people').value, 10);
-    const hint = $('#budget-hint');
-    if (v > 0) {
-      let text = money(v);
-      if (d > 0 && p > 0) text += ' · khoảng ' + money(v / p / d) + '/người/ngày';
-      hint.textContent = text;
-    } else {
-      hint.textContent = '';
-    }
+    $('#budget-hint').textContent = v > 0 && d > 0 && p > 0 ? 'Khoảng ' + money(v / p / d) + ' / người / ngày' : '';
     $$('#budget-presets .chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.v) === v));
   }
-  ['input', 'change'].forEach((evt) => {
-    budgetInput.addEventListener(evt, updateBudgetUi);
-    $('#days').addEventListener(evt, updateBudgetUi);
-    $('#people').addEventListener(evt, updateBudgetUi);
-  });
-  $$('#budget-presets .chip').forEach((c) => c.addEventListener('click', () => {
-    budgetInput.value = c.dataset.v;
-    setError('budget', '');
+
+  // Thẻ "Tóm tắt chuyến đi" và trạng thái thẻ ảnh sở thích
+  function updateSummary() {
     updateBudgetUi();
+    const chosen = interestsFromChips();
+    const typed = $('#interests').value.trim();
+    if (typed) chosen.push(typed);
+    const v = parseMoney(budgetInput.value);
+    $('#sum-dest').textContent = $('#destination').value.trim() || 'Chưa chọn';
+    $('#sum-time').textContent = ($('#days').value || '–') + ' ngày · ' + ($('#people').value || '–') + ' người';
+    $('#sum-budget').textContent = v > 0 ? money(v) : 'Chưa nhập';
+    $('#sum-interests').textContent = chosen.join(', ') || 'Chưa chọn';
+    const on = interestsFromChips();
+    $$('.photo-card').forEach((c) => c.setAttribute('aria-pressed', on.includes(c.dataset.add) ? 'true' : 'false'));
+  }
+  budgetInput.addEventListener('input', () => formatMoneyInput(budgetInput));
+  ['input', 'change'].forEach((evt) => $('#trip-form').addEventListener(evt, updateSummary));
+  $$('#budget-presets .chip').forEach((c) => c.addEventListener('click', () => {
+    budgetInput.value = num(c.dataset.v);
+    setError('budget', '');
+    updateSummary();
   }));
-  updateBudgetUi();
 
   // Chip sở thích: bật/tắt và ghép vào ô sở thích khi gửi
   function interestsFromChips() {
     return $$('#interest-chips .chip[aria-pressed=true]').map((c) => c.textContent);
   }
-  $$('#interest-chips .chip').forEach((c) => c.addEventListener('click', () => {
-    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  function toggleInterest(chip) {
+    chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    updateSummary();
+  }
+  $$('#interest-chips .chip').forEach((c) => c.addEventListener('click', () => toggleInterest(c)));
+  $$('.photo-card').forEach((card) => card.addEventListener('click', () => {
+    const chip = $$('#interest-chips .chip').find((c) => c.textContent === card.dataset.add);
+    if (!chip) return;
+    toggleInterest(chip);
+    toast((chip.getAttribute('aria-pressed') === 'true' ? 'Đã thêm sở thích: ' : 'Đã bỏ sở thích: ') + card.dataset.add);
   }));
+  $('#dest-chips').addEventListener('click', updateSummary);
+  updateSummary();
+
   // ---------- lịch trình mẫu (F09) ----------
   async function loadSample(key) {
     try {
       const sampleBudgets = { dalat: 5000000, danang: 8000000, hanoi: 4000000 };
+      const result = await request('/api/sample?name=' + encodeURIComponent(key));
       budget = sampleBudgets[key] || 5000000;
       people = 0;
-      render(await request('/api/sample?name=' + encodeURIComponent(key)));
+      tag = 'Lịch trình mẫu';
+      render(result);
     } catch (err) {
       showError(err, false);
     }
   }
-  $$('.sample-card').forEach((b) => b.addEventListener('click', () => loadSample(b.dataset.sample)));
-  $('#error-sample-btn').addEventListener('click', () => loadSample('dalat'));
+  $$('[data-sample]').forEach((b) => b.addEventListener('click', () => loadSample(b.dataset.sample)));
 
   // ---------- thao tác với kết quả (F07) ----------
   function slug(s) {
@@ -542,13 +617,12 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     clearSession();
     clearBackButton();
     show('empty');
+    setView('create', true);
     $('#trip-form').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
     $('#destination').focus({ preventScroll: true });
   });
 
-  // ---------- tài khoản: lưu lịch trình, góp ý ----------
-  renderAuthNav($('#auth-nav'));
-
+  // ---------- tài khoản: lưu lịch trình ----------
   $('#save-btn').addEventListener('click', async () => {
     if (!current) return;
     if (!getToken()) { location.href = '/login.html'; return; } // kết quả vẫn còn trong tab, đăng nhập xong sẽ thấy lại
@@ -557,6 +631,7 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     try {
       await api('/api/trips', { method: 'POST', body: { result: current, people: people } });
       toast('Đã lưu vào "Lịch trình của tôi".');
+      window.dispatchEvent(new Event('wayly:celebrate'));
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
         toast('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');
@@ -569,35 +644,32 @@ import { api, getToken, getUser, renderAuthNav, ApiError } from './session.js';
     }
   });
 
-  if (getUser()) $('#fb-email-wrap').hidden = true;
-  $('#fb-form').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const status = $('#fb-status');
-    const message = $('#fb-msg').value.trim();
-    status.className = 'fb-status';
-    if (message.length < 5) { status.classList.add('bad'); status.textContent = 'Góp ý cần ít nhất 5 ký tự.'; return; }
-    const btn = ev.target.querySelector('button');
-    btn.disabled = true;
-    try {
-      await api('/api/feedback', { method: 'POST', body: { message: message, email: $('#fb-email').value.trim() || null } });
-      ev.target.reset();
-      status.classList.add('ok');
-      status.textContent = 'Cảm ơn bạn đã góp ý!';
-    } catch (e) {
-      status.classList.add('bad');
-      status.textContent = e.message;
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
   // ---------- khởi động ----------
+  function route() {
+    if (location.hash === '#lich-trinh') setView('plan');
+    else if (location.hash === '#samples' || location.hash === '#how') { setView('create'); $(location.hash).scrollIntoView(); }
+    else { setView('create'); if (location.hash === '#tao') window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+
   const saved = loadSession();
   if (saved) {
     budget = saved.budget || 0;
     people = saved.people || 0;
+    tag = saved.tag || '';
     render(saved.result, { silent: true });
-  } else {
+  } else if (!isLoading) {
     show('empty');
   }
+  route();
 })();
+
+// Ô tiền: chỉ giữ chữ số và chèn dấu chấm hàng nghìn
+function parseMoney(text) {
+  return parseInt(String(text).replace(/\D/g, ''), 10) || 0;
+}
+function formatMoneyInput(input) {
+  const digits = input.value.replace(/\D/g, '').slice(0, 10);
+  input.value = digits ? num(Number(digits)) : '';
+}

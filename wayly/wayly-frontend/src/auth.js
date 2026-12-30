@@ -24,7 +24,7 @@ function check(name) {
   return setErr(name, rules[name](el.type === 'checkbox' ? el.checked : el.value.trim()));
 }
 function show(type, text) {
-  alertBox.className = 'au-alert show ' + type;
+  alertBox.className = 'alert show ' + type;
   alertBox.textContent = text;
 }
 
@@ -56,7 +56,7 @@ if (meter) {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  alertBox.className = 'au-alert';
+  alertBox.className = 'alert';
   const names = mode === 'login' ? ['email', 'password'] : ['email', 'password', 'password2', 'agree'];
   if (!names.map(check).every(Boolean)) return;
   const btn = $('#submit');
@@ -80,13 +80,14 @@ form.addEventListener('submit', async (e) => {
     if (mode === 'login') {
       sessionStorage.setItem('wayly_token', data.token);
       sessionStorage.setItem('wayly_user', JSON.stringify({ email: data.email, role: data.role }));
-      location.href = data.role === 'ADMIN' ? '/admin.html' : '/';
+      // Nếu đang xem dở một lịch trình thì quay lại đúng màn hình đó
+      location.href = data.role === 'ADMIN' ? '/admin.html' : sessionStorage.getItem('wayly.session.v1') ? '/#lich-trinh' : '/';
     } else {
       location.href = '/login.html?registered=1';
     }
   } catch (err) {
     show('bad', err.message === 'nobackend'
-      ? 'Backend chưa có API tài khoản . Giao diện đã sẵn sàng để nối vào.'
+      ? 'Backend chưa có API tài khoản. Giao diện đã sẵn sàng để nối vào.'
       : 'Không kết nối được máy chủ. Kiểm tra backend đang chạy rồi thử lại.');
   } finally {
     btn.disabled = false; btn.textContent = label;
